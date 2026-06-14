@@ -1,0 +1,64 @@
+[CAUSAL-GUARD] OK — phase2_20260611_002320.log (grouping=semiconductors, [CAUSAL])
+-> Loading precomputed predictions: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\Predictions.parquet
+
+[DIAGNOSTIC] Hedged-vs-Residual tracking correlation:
+  mean=0.954  min=-0.256  max=0.995
+  per-name: {'ACLS': 0.994, 'ADI': 0.992, 'AMAT': 0.99, 'AMBA': 0.99, 'AMD': 0.99, 'ASML': 0.989, 'AVGO': 0.989, 'CRUS': 0.994, 'DIOD': 0.99, 'ENTG': 0.988, 'FORM': 0.982, 'GFS': 0.993, 'INTC': 0.989, 'KLAC': 0.991, 'LRCX': 0.991, 'MCHP': 0.991, 'MKSI': 0.989, 'MPWR': 0.987, 'MRVL': 0.987, 'NVDA': 0.991, 'NXPI': 0.995, 'ON': 0.99, 'ONTO': 0.985, 'POWI': 0.984, 'QCOM': 0.995, 'QRVO': 0.992, 'RMBS': 0.99, 'SITM': 0.993, 'SLAB': 0.983, 'SMTC': 0.989, 'SPY': -0.256, 'SWKS': 0.994, 'TSM': 0.993, 'TXN': 0.994, 'WOLF': 0.984}
+  (>0.90 = signal-in-factor; <0.80 = beta drift)
+
+[DIAGNOSTIC] P&L-Leg Decomposition (hedged space):
+  Alpha Sharpe:      0.492  (model signal)
+  Market-leg Sharpe:  -0.834  (unhedged SPY)
+  Peer-leg Sharpe:   0.492  (unhedged EW peer)
+  (High alpha but low market/peer => hedge is working)
+   (Low alpha => signal weak or regime-dependent)
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10) | horizon: day5 | pnl-space: hedged
+  !! n_active_days=233 < 250: annualised Sharpe is
+     statistically UNRELIABLE (treat as noise; trust the deflated-Sharpe CI).
+
+[Model Strategy]
+   annual_return: -0.0053
+      annual_vol: 0.0872
+          sharpe: -0.0177
+         sortino: -0.0190
+    max_drawdown: -0.1013
+          calmar: -0.0526
+            beta: 0.0000
+    annual_alpha: 0.0000
+        hit_rate: 0.4936
+    avg_turnover: 0.0750
+   n_active_days: 233
+
+[Naive Mean-Reversion Baseline]
+   annual_return: -0.0241
+      annual_vol: 0.0369
+          sharpe: -0.6430
+         sortino: -0.5643
+    max_drawdown: -0.0646
+          calmar: -0.3729
+            beta: 0.0000
+    annual_alpha: 0.0000
+        hit_rate: 0.3025
+    avg_turnover: 0.1097
+   n_active_days: 162
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.492   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.046   (after 12 trials; bar > 0.95)
+  return skew=-0.60  kurtosis=7.4  (fat tails inflate raw Sharpe)
+  NOTE: with 233 active days these estimates are themselves unreliable.
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [N/A] Only 233 active days (< 250); Sharpe-based
+        criteria not evaluated on a statistically meaningful sample.
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest

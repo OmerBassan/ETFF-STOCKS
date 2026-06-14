@@ -1,0 +1,56 @@
+[CAUSAL-GUARD] OK — phase2_20260611_002320.log (grouping=semiconductors, [CAUSAL])
+-> Loading precomputed predictions: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\Predictions.parquet
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  !! pnl-space = residual  ->  [DIAGNOSTIC - NOT TRADEABLE] !!
+     Residual-space P&L is circular: the model is trained to predict the
+     'Residual' column it is then scored on, and Beta=0 holds by construction.
+     This restates IC, not strategy performance. Use --pnl-space return/hedged.
+  sizing: kelly  w ~ resid/sigma^2  (cap 0.20)  +beta-neutral | horizon: day5 | pnl-space: residual  [DIAGNOSTIC]
+  !! n_active_days=233 < 250: annualised Sharpe is
+     statistically UNRELIABLE (treat as noise; trust the deflated-Sharpe CI).
+
+[Model Strategy]
+   annual_return: 0.1151
+      annual_vol: 0.0869
+          sharpe: 1.2977
+         sortino: 1.3530
+    max_drawdown: -0.0986
+          calmar: 1.1681
+            beta: 0.0000
+    annual_alpha: 0.0000
+        hit_rate: 0.5408
+    avg_turnover: 0.0889
+   n_active_days: 233
+
+[Naive Mean-Reversion Baseline]
+   annual_return: -0.0054
+      annual_vol: 0.0357
+          sharpe: -0.1328
+         sortino: -0.1221
+    max_drawdown: -0.0457
+          calmar: -0.1173
+            beta: 0.0000
+    annual_alpha: 0.0000
+        hit_rate: 0.3395
+    avg_turnover: 0.1097
+   n_active_days: 162
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.926   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.414   (after 12 trials; bar > 0.95)
+  return skew=-0.38  kurtosis=13.2  (fat tails inflate raw Sharpe)
+  NOTE: with 233 active days these estimates are themselves unreliable.
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [N/A] Residual-space P&L is a diagnostic, not tradeable performance.
+        Re-run with --pnl-space return (or hedged) to evaluate criteria.
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest

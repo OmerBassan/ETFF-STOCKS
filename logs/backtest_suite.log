@@ -1,0 +1,439 @@
+############################################################
+# FOLD 4  (checkpoint: checkpoints/fold4/best.pt)
+############################################################
+===================== FOLD4 SECTOR: semiconductors =====================
+[CAUSAL-GUARD] OK — phase2_20260613_150724.log (grouping=semiconductors, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_150724.log (grouping=semiconductors, [CAUSAL])
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+
+[Model Strategy]
+   annual_return: -0.1162
+      annual_vol: 0.0802
+          sharpe: -1.4987
+         sortino: -1.9668
+    max_drawdown: -0.1623
+          calmar: -0.7160
+            beta: -0.0297
+    annual_alpha: -0.1133
+        hit_rate: 0.4582
+    avg_turnover: 0.0791
+   n_active_days: 275
+
+[Naive Mean-Reversion Baseline]
+   annual_return: -0.0289
+      annual_vol: 0.0381
+          sharpe: -0.7519
+         sortino: -0.6870
+    max_drawdown: -0.0701
+          calmar: -0.4125
+            beta: 0.0094
+    annual_alpha: -0.0308
+        hit_rate: 0.3025
+    avg_turnover: 0.1097
+   n_active_days: 162
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.042   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.000   (after 12 trials; bar > 0.95)
+  return skew=-0.29  kurtosis=4.3  (fat tails inflate raw Sharpe)
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [FAIL] Profitability   Sharpe -1.50 > 1.5 and return > 0
+  [PASS] Market neutral   |Beta| 0.03 <= 0.2
+  [FAIL] Beats baseline   Sharpe -1.50 > -0.75
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+===================== FOLD4 SECTOR: grid =====================
+[CAUSAL-GUARD] OK — phase2_20260613_151504.log (grouping=grid, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_151504.log (grouping=grid, [CAUSAL])
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+  !! n_active_days=201 < 250: annualised Sharpe is
+     statistically UNRELIABLE (treat as noise; trust the deflated-Sharpe CI).
+
+[Model Strategy]
+   annual_return: 0.0611
+      annual_vol: 0.1011
+          sharpe: 0.6365
+         sortino: 1.0124
+    max_drawdown: -0.0639
+          calmar: 0.9563
+            beta: -0.0208
+    annual_alpha: 0.0693
+        hit_rate: 0.4478
+    avg_turnover: 0.0568
+   n_active_days: 201
+
+[Naive Mean-Reversion Baseline]
+   annual_return: 0.0262
+      annual_vol: 0.0468
+          sharpe: 0.5771
+         sortino: 0.3425
+    max_drawdown: -0.0397
+          calmar: 0.6612
+            beta: -0.0035
+    annual_alpha: 0.0278
+        hit_rate: 0.3131
+    avg_turnover: 0.0541
+   n_active_days: 99
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.774   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.181   (after 12 trials; bar > 0.95)
+  return skew=+1.68  kurtosis=10.1  (fat tails inflate raw Sharpe)
+  NOTE: with 201 active days these estimates are themselves unreliable.
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [N/A] Only 201 active days (< 250); Sharpe-based
+        criteria not evaluated on a statistically meaningful sample.
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+===================== FOLD4 SECTOR: regional_banks =====================
+[CAUSAL-GUARD] OK — phase2_20260613_152921.log (grouping=regional_banks, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_152921.log (grouping=regional_banks, [CAUSAL])
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+
+[Model Strategy]
+   annual_return: -0.0243
+      annual_vol: 0.0269
+          sharpe: -0.9003
+         sortino: -1.1705
+    max_drawdown: -0.0463
+          calmar: -0.5247
+            beta: -0.0016
+    annual_alpha: -0.0238
+        hit_rate: 0.4370
+    avg_turnover: 0.1092
+   n_active_days: 270
+
+[Naive Mean-Reversion Baseline]
+   annual_return: 0.0101
+      annual_vol: 0.0189
+          sharpe: 0.5410
+         sortino: 0.5921
+    max_drawdown: -0.0234
+          calmar: 0.4307
+            beta: 0.0099
+    annual_alpha: 0.0079
+        hit_rate: 0.4021
+    avg_turnover: 0.1780
+   n_active_days: 189
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.151   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.003   (after 12 trials; bar > 0.95)
+  return skew=-0.14  kurtosis=5.6  (fat tails inflate raw Sharpe)
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [FAIL] Profitability   Sharpe -0.90 > 1.5 and return > 0
+  [PASS] Market neutral   |Beta| 0.00 <= 0.2
+  [FAIL] Beats baseline   Sharpe -0.90 > 0.54
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+===================== FOLD4 SECTOR: utilities =====================
+[CAUSAL-GUARD] OK — phase2_20260613_152706.log (grouping=utilities, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_152706.log (grouping=utilities, [CAUSAL])
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+
+[Model Strategy]
+   annual_return: -0.0021
+      annual_vol: 0.0363
+          sharpe: -0.0397
+         sortino: -0.0560
+    max_drawdown: -0.0463
+          calmar: -0.0452
+            beta: -0.0002
+    annual_alpha: -0.0014
+        hit_rate: 0.4948
+    avg_turnover: 0.0925
+   n_active_days: 289
+
+[Naive Mean-Reversion Baseline]
+   annual_return: -0.0054
+      annual_vol: 0.0234
+          sharpe: -0.2186
+         sortino: -0.1646
+    max_drawdown: -0.0423
+          calmar: -0.1270
+            beta: -0.0004
+    annual_alpha: -0.0050
+        hit_rate: 0.2975
+    avg_turnover: 0.0785
+   n_active_days: 121
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.482   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.044   (after 12 trials; bar > 0.95)
+  return skew=+0.13  kurtosis=5.1  (fat tails inflate raw Sharpe)
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [FAIL] Profitability   Sharpe -0.04 > 1.5 and return > 0
+  [PASS] Market neutral   |Beta| 0.00 <= 0.2
+  [PASS] Beats baseline   Sharpe -0.04 > -0.22
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+############################################################
+# FOLD 3  (checkpoint: checkpoints/best3.pt)
+############################################################
+===================== FOLD3 SECTOR: semiconductors =====================
+[CAUSAL-GUARD] OK — phase2_20260613_150724.log (grouping=semiconductors, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_150724.log (grouping=semiconductors, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+
+[Model Strategy]
+   annual_return: -0.1138
+      annual_vol: 0.0854
+          sharpe: -1.3715
+         sortino: -1.6564
+    max_drawdown: -0.1692
+          calmar: -0.6728
+            beta: -0.0210
+    annual_alpha: -0.1122
+        hit_rate: 0.4686
+    avg_turnover: 0.0742
+   n_active_days: 271
+
+[Naive Mean-Reversion Baseline]
+   annual_return: -0.0289
+      annual_vol: 0.0381
+          sharpe: -0.7519
+         sortino: -0.6870
+    max_drawdown: -0.0701
+          calmar: -0.4125
+            beta: 0.0094
+    annual_alpha: -0.0308
+        hit_rate: 0.3025
+    avg_turnover: 0.1097
+   n_active_days: 162
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.054   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.001   (after 12 trials; bar > 0.95)
+  return skew=-0.59  kurtosis=4.9  (fat tails inflate raw Sharpe)
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [FAIL] Profitability   Sharpe -1.37 > 1.5 and return > 0
+  [PASS] Market neutral   |Beta| 0.02 <= 0.2
+  [FAIL] Beats baseline   Sharpe -1.37 > -0.75
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+===================== FOLD3 SECTOR: grid =====================
+[CAUSAL-GUARD] OK — phase2_20260613_151504.log (grouping=grid, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_151504.log (grouping=grid, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+
+[Model Strategy]
+   annual_return: 0.1720
+      annual_vol: 0.1602
+          sharpe: 1.0708
+         sortino: 1.5199
+    max_drawdown: -0.1421
+          calmar: 1.2105
+            beta: -0.0343
+    annual_alpha: 0.1796
+        hit_rate: 0.4903
+    avg_turnover: 0.0918
+   n_active_days: 259
+
+[Naive Mean-Reversion Baseline]
+   annual_return: 0.0262
+      annual_vol: 0.0468
+          sharpe: 0.5771
+         sortino: 0.3425
+    max_drawdown: -0.0397
+          calmar: 0.6612
+            beta: -0.0035
+    annual_alpha: 0.0278
+        hit_rate: 0.3131
+    avg_turnover: 0.0541
+   n_active_days: 99
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.896   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.342   (after 12 trials; bar > 0.95)
+  return skew=+0.88  kurtosis=7.9  (fat tails inflate raw Sharpe)
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [FAIL] Profitability   Sharpe 1.07 > 1.5 and return > 0
+  [PASS] Market neutral   |Beta| 0.03 <= 0.2
+  [PASS] Beats baseline   Sharpe 1.07 > 0.58
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+===================== FOLD3 SECTOR: regional_banks =====================
+[CAUSAL-GUARD] OK — phase2_20260613_152921.log (grouping=regional_banks, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_152921.log (grouping=regional_banks, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+
+[Model Strategy]
+   annual_return: -0.0141
+      annual_vol: 0.0261
+          sharpe: -0.5310
+         sortino: -0.6996
+    max_drawdown: -0.0236
+          calmar: -0.5961
+            beta: 0.0234
+    annual_alpha: -0.0194
+        hit_rate: 0.4453
+    avg_turnover: 0.0952
+   n_active_days: 265
+
+[Naive Mean-Reversion Baseline]
+   annual_return: 0.0101
+      annual_vol: 0.0189
+          sharpe: 0.5410
+         sortino: 0.5921
+    max_drawdown: -0.0234
+          calmar: 0.4307
+            beta: 0.0099
+    annual_alpha: 0.0079
+        hit_rate: 0.4021
+    avg_turnover: 0.1780
+   n_active_days: 189
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.271   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.012   (after 12 trials; bar > 0.95)
+  return skew=-0.13  kurtosis=4.8  (fat tails inflate raw Sharpe)
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [FAIL] Profitability   Sharpe -0.53 > 1.5 and return > 0
+  [PASS] Market neutral   |Beta| 0.02 <= 0.2
+  [FAIL] Beats baseline   Sharpe -0.53 > 0.54
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+===================== FOLD3 SECTOR: utilities =====================
+[CAUSAL-GUARD] OK — phase2_20260613_152706.log (grouping=utilities, [CAUSAL])
+-> Running model inference from checkpoint: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\checkpoints\best_model.pt
+[CAUSAL-GUARD] OK — phase2_20260613_152706.log (grouping=utilities, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: topk  (k=10)  +neutralize[dual] | horizon: day5 | pnl-space: return
+  !! n_active_days=243 < 250: annualised Sharpe is
+     statistically UNRELIABLE (treat as noise; trust the deflated-Sharpe CI).
+
+[Model Strategy]
+   annual_return: -0.0436
+      annual_vol: 0.0323
+          sharpe: -1.3653
+         sortino: -1.7263
+    max_drawdown: -0.0647
+          calmar: -0.6745
+            beta: 0.0064
+    annual_alpha: -0.0456
+        hit_rate: 0.4280
+    avg_turnover: 0.0873
+   n_active_days: 243
+
+[Naive Mean-Reversion Baseline]
+   annual_return: -0.0054
+      annual_vol: 0.0234
+          sharpe: -0.2186
+         sortino: -0.1646
+    max_drawdown: -0.0423
+          calmar: -0.1270
+            beta: -0.0004
+    annual_alpha: -0.0050
+        hit_rate: 0.2975
+    avg_turnover: 0.0785
+   n_active_days: 121
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.063   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.001   (after 12 trials; bar > 0.95)
+  return skew=+0.46  kurtosis=8.3  (fat tails inflate raw Sharpe)
+  NOTE: with 243 active days these estimates are themselves unreliable.
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [N/A] Only 243 active days (< 250); Sharpe-based
+        criteria not evaluated on a statistically meaningful sample.
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest
+[[[ SUITE COMPLETE ]]]

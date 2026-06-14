@@ -1,0 +1,91 @@
+2026-06-09 22:58:28,691 - phase1.config - INFO - ======================================================================
+2026-06-09 22:58:28,691 - phase1.config - INFO - PHASE 1: DATA INGESTION PIPELINE
+2026-06-09 22:58:28,691 - phase1.config - INFO - ======================================================================
+2026-06-09 22:58:28,691 - phase1.config - INFO - Configuration:
+2026-06-09 22:58:28,691 - phase1.config - INFO -   Date Range: 2016-01-01 to 2026-06-09
+2026-06-09 22:58:28,691 - phase1.config - INFO -   Batch Size: 10
+2026-06-09 22:58:28,691 - phase1.config - INFO -   Batch Delay: 2.0s
+2026-06-09 22:58:28,691 - phase1.config - INFO - 
+2026-06-09 22:58:28,691 - phase1.config - INFO - Step 1/6: Loading ETF universe...
+2026-06-09 22:58:28,707 - __main__ - WARNING - Legacy ETF columns not present (sector CSV): ['asset_name', 'inception_date']
+2026-06-09 22:58:28,726 - phase1.config - INFO - Loaded 35 tickers
+2026-06-09 22:58:28,726 - phase1.config - INFO - 
+2026-06-09 22:58:28,869 - phase1.storage - INFO -   Shape: (92435, 4)
+2026-06-09 22:58:28,880 - phase1.storage - INFO - Latest date in existing data: 2026-02-13
+2026-06-09 22:58:28,880 - phase1.config - INFO -   Latest date in file: 2026-02-13
+2026-06-09 22:58:28,880 - phase1.config - INFO -   Configured start date: 2016-01-01
+2026-06-09 22:58:28,890 - phase1.config - INFO -   Fetching data from: 2026-02-14 to 2026-06-09
+2026-06-09 22:58:28,890 - phase1.config - INFO - 
+2026-06-09 22:58:28,890 - phase1.config - INFO - Step 2/6: Fetching historical data from Yahoo Finance...
+2026-06-09 22:58:28,896 - phase1.data_fetcher - INFO - DataFetcher initialized: 2026-02-14 to 2026-06-09
+2026-06-09 22:58:28,896 - phase1.data_fetcher - INFO - Trading days in range: 82
+2026-06-09 22:58:28,896 - phase1.data_fetcher - INFO - Starting to fetch 35 tickers in batches of 10
+2026-06-09 22:58:28,896 - phase1.data_fetcher - INFO - Processing batch 1/4
+2026-06-09 22:58:31,978 - phase1.data_fetcher - INFO - SPY: Successfully fetched 82 days
+2026-06-09 22:58:32,680 - phase1.data_fetcher - INFO - NVDA: Successfully fetched 82 days
+2026-06-09 22:58:33,205 - phase1.data_fetcher - INFO - AMD: Successfully fetched 82 days
+2026-06-09 22:58:34,095 - phase1.data_fetcher - INFO - QCOM: Successfully fetched 82 days
+2026-06-09 22:58:34,806 - phase1.data_fetcher - INFO - AVGO: Successfully fetched 82 days
+2026-06-09 22:58:38,696 - phase1.data_fetcher - INFO - MRVL: Successfully fetched 82 days
+2026-06-09 22:58:39,837 - phase1.data_fetcher - INFO - MPWR: Successfully fetched 82 days
+2026-06-09 22:58:44,235 - phase1.data_fetcher - INFO - SWKS: Successfully fetched 82 days
+2026-06-09 22:58:45,013 - phase1.data_fetcher - INFO - QRVO: Successfully fetched 82 days
+2026-06-09 22:58:46,718 - phase1.data_fetcher - INFO - CRUS: Successfully fetched 82 days
+2026-06-09 22:58:46,720 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 22:58:48,723 - phase1.data_fetcher - INFO - Processing batch 2/4
+2026-06-09 22:58:58,661 - phase1.data_fetcher - INFO - SLAB: Successfully fetched 82 days
+2026-06-09 22:59:02,487 - phase1.data_fetcher - INFO - AMBA: Successfully fetched 82 days
+2026-06-09 22:59:02,900 - phase1.data_fetcher - INFO - POWI: Successfully fetched 82 days
+2026-06-09 22:59:03,284 - phase1.data_fetcher - INFO - SMTC: Successfully fetched 82 days
+2026-06-09 22:59:04,758 - phase1.data_fetcher - INFO - RMBS: Successfully fetched 82 days
+2026-06-09 22:59:05,520 - phase1.data_fetcher - INFO - AMAT: Successfully fetched 82 days
+2026-06-09 22:59:06,661 - phase1.data_fetcher - INFO - ASML: Successfully fetched 82 days
+2026-06-09 22:59:08,699 - phase1.data_fetcher - INFO - LRCX: Successfully fetched 82 days
+2026-06-09 22:59:10,967 - phase1.data_fetcher - INFO - KLAC: Successfully fetched 82 days
+2026-06-09 22:59:11,976 - phase1.data_fetcher - INFO - ENTG: Successfully fetched 82 days
+2026-06-09 22:59:11,976 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 22:59:13,985 - phase1.data_fetcher - INFO - Processing batch 3/4
+2026-06-09 22:59:15,640 - phase1.data_fetcher - INFO - MKSI: Successfully fetched 82 days
+2026-06-09 22:59:16,892 - phase1.data_fetcher - INFO - ONTO: Successfully fetched 82 days
+2026-06-09 22:59:17,658 - phase1.data_fetcher - INFO - ACLS: Successfully fetched 82 days
+2026-06-09 22:59:19,359 - phase1.data_fetcher - INFO - FORM: Successfully fetched 82 days
+2026-06-09 22:59:25,700 - phase1.data_fetcher - INFO - INTC: Successfully fetched 82 days
+2026-06-09 22:59:28,865 - phase1.data_fetcher - INFO - TSM: Successfully fetched 82 days
+2026-06-09 22:59:29,473 - phase1.data_fetcher - INFO - GFS: Successfully fetched 82 days
+2026-06-09 22:59:32,672 - phase1.data_fetcher - INFO - WOLF: Successfully fetched 82 days
+2026-06-09 22:59:34,020 - phase1.data_fetcher - INFO - TXN: Successfully fetched 82 days
+2026-06-09 22:59:37,699 - phase1.data_fetcher - INFO - ADI: Successfully fetched 82 days
+2026-06-09 22:59:37,702 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 22:59:39,704 - phase1.data_fetcher - INFO - Processing batch 4/4
+2026-06-09 22:59:40,367 - phase1.data_fetcher - INFO - ON: Successfully fetched 82 days
+2026-06-09 22:59:41,058 - phase1.data_fetcher - INFO - NXPI: Successfully fetched 82 days
+2026-06-09 22:59:43,914 - phase1.data_fetcher - INFO - MCHP: Successfully fetched 82 days
+2026-06-09 22:59:44,664 - phase1.data_fetcher - INFO - DIOD: Successfully fetched 82 days
+2026-06-09 22:59:45,217 - phase1.data_fetcher - INFO - SITM: Successfully fetched 82 days
+2026-06-09 22:59:45,219 - phase1.data_fetcher - INFO - Fetch complete: 35/35 tickers successful
+2026-06-09 22:59:45,219 - phase1.config - INFO - 
+2026-06-09 22:59:45,221 - phase1.config - INFO - Step 3/6: Running sanity checks...
+2026-06-09 22:59:45,221 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 22:59:45,223 - phase1.sanity_checks - INFO - Running sanity checks...
+2026-06-09 22:59:45,223 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 22:59:45,345 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 22:59:45,358 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 22:59:45,358 - phase1.config - INFO - 
+2026-06-09 22:59:45,362 - phase1.config - INFO - 
+2026-06-09 22:59:45,364 - phase1.config - INFO - Step 4/6: Combining data into multi-index DataFrame...
+2026-06-09 22:59:45,454 - phase1.data_fetcher - INFO - Combined data shape: (2870, 4)
+2026-06-09 22:59:45,462 - phase1.config - INFO - 
+2026-06-09 22:59:45,462 - phase1.config - INFO - Step 5/6: Saving to Parquet...
+2026-06-09 22:59:45,462 - phase1.config - INFO - Using incremental merge mode...
+2026-06-09 22:59:45,462 - phase1.storage - INFO - Existing data found - merging with new data...
+2026-06-09 22:59:45,542 - phase1.storage - INFO -   Shape: (92435, 4)
+2026-06-09 22:59:45,573 - phase1.storage - INFO - Merged data shape: (95305, 4)
+2026-06-09 22:59:45,575 - phase1.storage - INFO -   Existing: 92435 rows
+2026-06-09 22:59:45,575 - phase1.storage - INFO -   New: 2870 rows
+2026-06-09 22:59:45,577 - phase1.storage - INFO -   Combined: 95305 rows
+2026-06-09 22:59:45,791 - phase1.storage - INFO -   File size: 1.72 MB
+2026-06-09 22:59:45,792 - phase1.storage - INFO -   Shape: (95305, 4)
+2026-06-09 22:59:45,792 - phase1.config - INFO - 
+2026-06-09 22:59:45,794 - phase1.config - INFO - Step 6/6: Generating summary report...
+2026-06-09 22:59:45,802 - phase1.config - INFO - ======================================================================
+2026-06-09 22:59:45,806 - phase1.config - INFO - ======================================================================

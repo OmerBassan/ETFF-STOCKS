@@ -1,0 +1,52 @@
+[CAUSAL-GUARD] OK — phase2_20260611_002320.log (grouping=semiconductors, [CAUSAL])
+-> Loading precomputed predictions: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\Predictions.parquet
+
+============================================================
+PHASE 6 - EVENT-DRIVEN STATARB BACKTEST
+============================================================
+  sizing: kelly  w ~ resid/sigma^2  (cap 0.20)  +beta-neutral | horizon: day5 | pnl-space: return
+  !! n_active_days=233 < 250: annualised Sharpe is
+     statistically UNRELIABLE (treat as noise; trust the deflated-Sharpe CI).
+
+[Model Strategy]
+   annual_return: -0.0842
+      annual_vol: 0.1498
+          sharpe: -0.5131
+         sortino: -0.5710
+    max_drawdown: -0.2888
+          calmar: -0.2915
+            beta: 0.0009
+    annual_alpha: -0.0771
+        hit_rate: 0.4592
+    avg_turnover: 0.0889
+   n_active_days: 233
+
+[Naive Mean-Reversion Baseline]
+   annual_return: -0.0289
+      annual_vol: 0.0381
+          sharpe: -0.7519
+         sortino: -0.6870
+    max_drawdown: -0.0701
+          calmar: -0.4125
+            beta: 0.0094
+    annual_alpha: -0.0308
+        hit_rate: 0.3025
+    avg_turnover: 0.1097
+   n_active_days: 162
+
+------------------------------------------------------------
+STATISTICAL SIGNIFICANCE (selection-bias corrected)
+------------------------------------------------------------
+  PSR(0):          0.285   (P[true Sharpe > 0], ignores trials)
+  Deflated Sharpe: 0.013   (after 12 trials; bar > 0.95)
+  return skew=+1.95  kurtosis=33.1  (fat tails inflate raw Sharpe)
+  NOTE: with 233 active days these estimates are themselves unreliable.
+
+------------------------------------------------------------
+HW1 BUSINESS SUCCESS CRITERIA
+------------------------------------------------------------
+  [N/A] Only 233 active days (< 250); Sharpe-based
+        criteria not evaluated on a statistically meaningful sample.
+============================================================
+
+Artefacts written to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\backtest

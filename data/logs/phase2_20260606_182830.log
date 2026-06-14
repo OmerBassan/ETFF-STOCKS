@@ -1,0 +1,143 @@
+2026-06-06 18:28:30 - phase2 - INFO - ======================================================================
+2026-06-06 18:28:30 - phase2 - INFO - PHASE 2: FEATURE ENGINEERING & MASKING PIPELINE
+2026-06-06 18:28:30 - phase2 - INFO - ======================================================================
+2026-06-06 18:28:30 - phase2 - INFO - Configuration:
+2026-06-06 18:28:30 - phase2 - INFO -   Rolling window: 180 days
+2026-06-06 18:28:30 - phase2 - INFO -   Min periods: 90 days
+2026-06-06 18:28:30 - phase2 - INFO -   Clip threshold: ±4.0σ
+2026-06-06 18:28:30 - phase2 - INFO - 
+2026-06-06 18:28:30 - phase2 - INFO - Step 1/6: Loading raw market data...
+2026-06-06 18:28:30 - phase2 - INFO - 
+2026-06-06 18:28:30 - phase2 - INFO - Step 2/6: Calculating log returns and volume changes...
+2026-06-06 18:28:30 - phase2.feature_calculator - INFO - Calculating logarithmic returns...
+2026-06-06 18:28:30 - phase2.feature_calculator - INFO - Calculating logarithmic volume changes...
+2026-06-06 18:28:30 - phase2.feature_calculator - INFO - ✓ Log volume change calculation complete
+2026-06-06 18:28:30 - phase2.feature_calculator - INFO - Validating returns...
+2026-06-06 18:28:30 - phase2.feature_calculator - INFO -   Mean return: 0.000661
+2026-06-06 18:28:30 - phase2.feature_calculator - INFO -   Std return: 0.031265
+2026-06-06 18:28:30 - phase2.feature_calculator - INFO - ✓ Returns validation passed
+2026-06-06 18:28:30 - phase2 - INFO - 
+2026-06-06 18:28:30 - phase2 - INFO - Step 3/6: Initializing normalizer...
+2026-06-06 18:28:30 - phase2.normalizer - INFO - RollingNormalizer initialized:
+2026-06-06 18:28:30 - phase2.normalizer - INFO -   Window: 180 days
+2026-06-06 18:28:30 - phase2.normalizer - INFO -   Min periods: 90 days
+2026-06-06 18:28:30 - phase2.normalizer - INFO -   Clip threshold: ±4.0σ
+2026-06-06 18:28:30 - phase2 - INFO - 
+2026-06-06 18:28:30 - phase2 - INFO - Step 4/6: Calculating rolling statistics for both channels...
+2026-06-06 18:28:30 - phase2.normalizer - INFO - Calculating rolling statistics for Return...
+2026-06-06 18:28:30 - phase2.normalizer - INFO -   Calculating rolling mean (window=180 valid days)...
+2026-06-06 18:28:49 - phase2.normalizer - INFO -   Calculating rolling std (window=180 valid days, min_periods=90)...
+2026-06-06 18:29:06 - phase2.normalizer - WARNING -   Replaced 7173 NaN std values with epsilon (1e-06)
+2026-06-06 18:29:06 - phase2.normalizer - INFO -   Valid rolling mean: 48597/53812 (90.3%)
+2026-06-06 18:29:06 - phase2.normalizer - INFO -   Valid rolling std: 53812/53812 (100.0%)
+2026-06-06 18:29:06 - phase2.normalizer - INFO -   Rolling mean range: [-0.061662, 0.081030]
+2026-06-06 18:29:06 - phase2.normalizer - INFO -   Rolling std range: [0.000001, 0.123180]
+2026-06-06 18:29:06 - phase2.normalizer - INFO - ✓ Rolling statistics calculated
+2026-06-06 18:29:06 - phase2.normalizer - INFO - Calculating rolling statistics for Volume_Change...
+2026-06-06 18:29:06 - phase2.normalizer - INFO -   Calculating rolling mean (window=180 valid days)...
+2026-06-06 18:29:29 - phase2.normalizer - INFO -   Calculating rolling std (window=180 valid days, min_periods=90)...
+2026-06-06 18:29:50 - phase2.normalizer - WARNING -   Replaced 1958 NaN std values with epsilon (1e-06)
+2026-06-06 18:29:50 - phase2.normalizer - WARNING -   Replaced 5085 zero std values with epsilon (1e-06)
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Valid rolling mean: 58102/58102 (100.0%)
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Valid rolling std: 58102/58102 (100.0%)
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Rolling mean range: [-0.232043, 0.366450]
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Rolling std range: [0.000001, 3.124535]
+2026-06-06 18:29:50 - phase2.normalizer - INFO - ✓ Rolling statistics calculated
+2026-06-06 18:29:50 - phase2 - INFO - 
+2026-06-06 18:29:50 - phase2 - INFO - Step 5/6: Normalizing features and creating masks...
+2026-06-06 18:29:50 - phase2.normalizer - INFO - Normalizing Return -> Return_Normalized...
+2026-06-06 18:29:50 - phase2.normalizer - INFO - ✓ Return normalization complete
+2026-06-06 18:29:50 - phase2.normalizer - INFO - Normalizing Volume_Change -> Volume_Normalized...
+2026-06-06 18:29:50 - phase2.normalizer - INFO - ✓ Volume_Change normalization complete
+2026-06-06 18:29:50 - phase2.normalizer - INFO - Creating attention mask...
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Total positions: 48597
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Valid (mask=1): 48597 (100.0%)
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Missing (mask=0): 0 (0.0%)
+2026-06-06 18:29:50 - phase2.normalizer - INFO - ✓ Attention mask created
+2026-06-06 18:29:50 - phase2.normalizer - INFO - Extracting Sigma (local volatility)...
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Sigma range: [0.000001, 0.123180]
+2026-06-06 18:29:50 - phase2.normalizer - INFO -   Sigma mean: 0.022516
+2026-06-06 18:29:50 - phase2.normalizer - WARNING - ⚠ Some Sigma values are very low (<0.1%)
+2026-06-06 18:29:50 - phase2.normalizer - WARNING - ⚠ Some Sigma values are very high (>10%)
+2026-06-06 18:29:50 - phase2.normalizer - INFO - ✓ Sigma extraction complete
+2026-06-06 18:29:50 - phase2 - INFO - 
+2026-06-06 18:29:50 - phase2 - INFO - Step 5b/6: Computing wavelet decomposition features...
+2026-06-06 18:29:50 - phase2.wavelet_calculator - INFO - Calculating wavelet features (db4, level=3, causal trailing-window)...
+2026-06-06 18:30:03 - phase2.wavelet_calculator - INFO -   Normalizing wavelet bands...
+2026-06-06 18:30:04 - phase2.wavelet_calculator - INFO - ✓ Wavelet features computed: (53812, 3)
+2026-06-06 18:30:04 - phase2 - INFO - 
+2026-06-06 18:30:04 - phase2 - INFO - Step 5c/6: Computing rolling Hurst exponent...
+2026-06-06 18:30:04 - phase2.hurst_calculator - INFO - Calculating rolling Hurst exponent (window=180, min_periods=90)...
+2026-06-06 18:30:08 - phase2.hurst_calculator - INFO - ✓ Hurst computed: 46639/53812 non-default values
+2026-06-06 18:30:08 - phase2.hurst_calculator - INFO -   Range: [0.340, 0.655]  Mean: 0.515
+2026-06-06 18:30:08 - phase2 - INFO - 
+2026-06-06 18:30:08 - phase2 - INFO - Step 5d/6: Computing spread-residual targets (factor model)...
+2026-06-06 18:30:08 - phase2 - INFO -   Sector mode: grouping = grid (23 tradeable tickers)
+2026-06-06 18:30:08 - phase2.factor_model - INFO -   Residual method: sector (SPY + equal-weight sector factor).
+2026-06-06 18:30:08 - phase2.factor_model - INFO -   Built 2 asset_class factors: grid(21), market_only(1)
+2026-06-06 18:30:08 - phase2.factor_model - INFO -   1 asset(s) used market-only residual (singleton/degenerate asset_class).
+2026-06-06 18:30:08 - phase2.normalizer - INFO - RollingNormalizer initialized:
+2026-06-06 18:30:08 - phase2.normalizer - INFO -   Window: 60 days
+2026-06-06 18:30:08 - phase2.normalizer - INFO -   Min periods: 30 days
+2026-06-06 18:30:08 - phase2.normalizer - INFO -   Clip threshold: ±5.0σ
+2026-06-06 18:30:08 - phase2.normalizer - INFO - Calculating rolling statistics for Residual...
+2026-06-06 18:30:08 - phase2.normalizer - INFO -   Calculating rolling mean (window=60 valid days)...
+2026-06-06 18:30:26 - phase2.normalizer - INFO -   Calculating rolling std (window=60 valid days, min_periods=30)...
+2026-06-06 18:30:43 - phase2.normalizer - WARNING -   Replaced 6491 NaN std values with epsilon (1e-06)
+2026-06-06 18:30:43 - phase2.normalizer - INFO -   Valid rolling mean: 47959/53812 (89.1%)
+2026-06-06 18:30:43 - phase2.normalizer - INFO -   Valid rolling std: 53812/53812 (100.0%)
+2026-06-06 18:30:43 - phase2.normalizer - INFO -   Rolling mean range: [-0.040940, 0.054383]
+2026-06-06 18:30:43 - phase2.normalizer - INFO -   Rolling std range: [0.000000, 0.153973]
+2026-06-06 18:30:43 - phase2.normalizer - INFO - ✓ Rolling statistics calculated
+2026-06-06 18:30:43 - phase2.feature_calculator - INFO - Assembling residual target features...
+2026-06-06 18:30:43 - phase2.feature_calculator - INFO -   Residuals defined at 47959 points; 2931 flagged as >2.0σ residual shocks (6.11% of valid).
+2026-06-06 18:30:43 - phase2.feature_calculator - INFO - ✓ Residual feature assembly complete
+2026-06-06 18:30:43 - phase2 - INFO - 
+2026-06-06 18:30:43 - phase2 - INFO - Step 6/6: Combining features and saving...
+2026-06-06 18:30:43 - phase2 - INFO -   Combined features shape: (48597, 13)
+2026-06-06 18:30:43 - phase2 - INFO -   Columns: ['Return', 'Return_Normalized', 'Volume_Normalized', 'Wavelet_Trend_Norm', 'Wavelet_Medium_Norm', 'Wavelet_Short_Norm', 'Hurst', 'Mask', 'Sigma', 'Residual', 'Residual_Sigma', 'Residual_Normalized', 'Shock_Resid']
+2026-06-06 18:30:43 - phase2 - INFO - ✓ Features saved to C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\Processed_Features_grid.parquet
+2026-06-06 18:30:43 - phase2 - INFO -   File size: 5.01 MB
+2026-06-06 18:30:43 - phase2 - INFO - 
+2026-06-06 18:30:43 - phase2 - INFO - ======================================================================
+PHASE 2 FEATURE ENGINEERING - SUMMARY REPORT
+======================================================================
+
+Input: Raw_Market_Data_grid.parquet
+Output: Processed_Features_grid.parquet
+
+DATA DIMENSIONS:
+----------------------------------------------------------------------
+Date range: 2446 unique dates
+Assets: 22 tickers
+Total data points: 48597
+
+FEATURE STATISTICS:
+----------------------------------------------------------------------
+Valid returns: 48597 (100.0%)
+Valid normalized: 48575 (100.0%)
+Missing (NaN): 0 (0.0%)
+
+OUTPUT COLUMNS:
+----------------------------------------------------------------------
+  • Return: Log returns (with NaN preserved)
+  • Return_Normalized: Z-score normalized returns (NaN → 0)
+  • Volume_Normalized: Z-score normalized volume changes (NaN → 0)
+  • Wavelet_Trend_Norm: DWT cA3 reconstruction, Z-scored (macro trend)
+  • Wavelet_Medium_Norm: DWT cD3 reconstruction, Z-scored (medium cycles)
+  • Wavelet_Short_Norm: DWT cD2 reconstruction, Z-scored (short cycles)
+  • Hurst: Rolling R/S Hurst exponent ∈ [0,1] (0.5=random walk default)
+  • Mask: Binary attention mask (0=missing, 1=valid)
+  • Sigma: Local volatility (rolling std of returns — gate regime signal)
+  • Residual: Factor-model residual e(t,i) = r − α − β·factors (target)
+  • Residual_Sigma: Rolling std of residuals (loss z-scoring scale)
+  • Residual_Normalized: Residual/Residual_Sigma, clipped ±5 (shock signal)
+  • Shock_Resid: 1 if |Residual_Normalized| ≥ 2 (peer-relative dislocation)
+
+----------------------------------------------------------------------
+Output file: C:\Users\Omer Bassan\Desktop\Projects\Generative ETF Forecaster\data\output\Processed_Features_grid.parquet
+File size: 5.01 MB
+======================================================================
+2026-06-06 18:30:43 - phase2 - INFO - ======================================================================
+2026-06-06 18:30:43 - phase2 - INFO - ✓ PIPELINE COMPLETED SUCCESSFULLY
+2026-06-06 18:30:43 - phase2 - INFO - ======================================================================

@@ -1,0 +1,84 @@
+2026-06-09 23:21:15,904 - phase1.config - INFO - ======================================================================
+2026-06-09 23:21:15,904 - phase1.config - INFO - PHASE 1: DATA INGESTION PIPELINE
+2026-06-09 23:21:15,904 - phase1.config - INFO - ======================================================================
+2026-06-09 23:21:15,905 - phase1.config - INFO - Configuration:
+2026-06-09 23:21:15,905 - phase1.config - INFO -   Date Range: 2016-01-01 to 2026-06-09
+2026-06-09 23:21:15,905 - phase1.config - INFO -   Batch Size: 10
+2026-06-09 23:21:15,905 - phase1.config - INFO -   Batch Delay: 2.0s
+2026-06-09 23:21:15,906 - phase1.config - INFO - 
+2026-06-09 23:21:15,906 - phase1.config - INFO - Step 1/6: Loading ETF universe...
+2026-06-09 23:21:15,915 - __main__ - WARNING - Legacy ETF columns not present (sector CSV): ['asset_name', 'inception_date']
+2026-06-09 23:21:15,920 - phase1.config - INFO - Loaded 23 tickers
+2026-06-09 23:21:15,920 - phase1.config - INFO - 
+2026-06-09 23:21:16,003 - phase1.storage - INFO -   Shape: (58102, 4)
+2026-06-09 23:21:16,004 - phase1.storage - INFO - Latest date in existing data: 2026-02-13
+2026-06-09 23:21:16,006 - phase1.config - INFO -   Latest date in file: 2026-02-13
+2026-06-09 23:21:16,006 - phase1.config - INFO -   Configured start date: 2016-01-01
+2026-06-09 23:21:16,009 - phase1.config - INFO -   Fetching data from: 2026-02-14 to 2026-06-09
+2026-06-09 23:21:16,009 - phase1.config - INFO - 
+2026-06-09 23:21:16,009 - phase1.config - INFO - Step 2/6: Fetching historical data from Yahoo Finance...
+2026-06-09 23:21:16,011 - phase1.data_fetcher - INFO - DataFetcher initialized: 2026-02-14 to 2026-06-09
+2026-06-09 23:21:16,012 - phase1.data_fetcher - INFO - Trading days in range: 82
+2026-06-09 23:21:16,012 - phase1.data_fetcher - INFO - Starting to fetch 23 tickers in batches of 10
+2026-06-09 23:21:16,013 - phase1.data_fetcher - INFO - Processing batch 1/3
+2026-06-09 23:21:25,171 - phase1.data_fetcher - INFO - SPY: Successfully fetched 82 days
+2026-06-09 23:21:27,544 - phase1.data_fetcher - INFO - LMT: Successfully fetched 82 days
+2026-06-09 23:21:37,566 - yfinance - ERROR - 
+1 Failed download:
+2026-06-09 23:21:37,566 - yfinance - ERROR - ['RTX']: Timeout('Failed to perform, curl: (28) Operation timed out after 10009 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+2026-06-09 23:21:37,566 - phase1.data_fetcher - WARNING - RTX: No data returned from Yahoo Finance
+2026-06-09 23:21:39,905 - phase1.data_fetcher - INFO - NOC: Successfully fetched 82 days
+2026-06-09 23:21:42,486 - phase1.data_fetcher - INFO - GD: Successfully fetched 82 days
+2026-06-09 23:21:43,930 - phase1.data_fetcher - INFO - BA: Successfully fetched 82 days
+2026-06-09 23:21:45,894 - phase1.data_fetcher - INFO - HII: Successfully fetched 82 days
+2026-06-09 23:21:48,858 - phase1.data_fetcher - INFO - LHX: Successfully fetched 82 days
+2026-06-09 23:21:53,638 - phase1.data_fetcher - INFO - LDOS: Successfully fetched 82 days
+2026-06-09 23:21:56,239 - phase1.data_fetcher - INFO - SAIC: Successfully fetched 82 days
+2026-06-09 23:21:56,241 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 23:21:58,242 - phase1.data_fetcher - INFO - Processing batch 2/3
+2026-06-09 23:22:00,093 - phase1.data_fetcher - INFO - BAH: Successfully fetched 82 days
+2026-06-09 23:22:05,787 - phase1.data_fetcher - INFO - CACI: Successfully fetched 82 days
+2026-06-09 23:22:15,576 - yfinance - ERROR - 
+1 Failed download:
+2026-06-09 23:22:15,576 - yfinance - ERROR - ['MANT']: YFTzMissingError('possibly delisted; no timezone found')
+2026-06-09 23:22:15,584 - phase1.data_fetcher - WARNING - MANT: No data returned from Yahoo Finance
+2026-06-09 23:22:18,035 - phase1.data_fetcher - INFO - DRS: Successfully fetched 82 days
+2026-06-09 23:22:20,009 - phase1.data_fetcher - INFO - TXT: Successfully fetched 82 days
+2026-06-09 23:22:20,613 - phase1.data_fetcher - INFO - KTOS: Successfully fetched 82 days
+2026-06-09 23:22:21,996 - phase1.data_fetcher - INFO - PLTR: Successfully fetched 82 days
+2026-06-09 23:22:22,416 - phase1.data_fetcher - INFO - RCAT: Successfully fetched 82 days
+2026-06-09 23:22:23,527 - phase1.data_fetcher - INFO - ACHR: Successfully fetched 82 days
+2026-06-09 23:22:24,957 - phase1.data_fetcher - INFO - JOBY: Successfully fetched 82 days
+2026-06-09 23:22:24,958 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 23:22:26,958 - phase1.data_fetcher - INFO - Processing batch 3/3
+2026-06-09 23:22:27,377 - phase1.data_fetcher - INFO - AVAV: Successfully fetched 82 days
+2026-06-09 23:22:27,927 - phase1.data_fetcher - INFO - SWBI: Successfully fetched 82 days
+2026-06-09 23:22:28,408 - phase1.data_fetcher - INFO - OLN: Successfully fetched 82 days
+2026-06-09 23:22:28,410 - phase1.data_fetcher - INFO - Fetch complete: 21/23 tickers successful
+2026-06-09 23:22:28,412 - phase1.config - INFO - 
+2026-06-09 23:22:28,412 - phase1.config - INFO - Step 3/6: Running sanity checks...
+2026-06-09 23:22:28,412 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:22:28,412 - phase1.sanity_checks - INFO - Running sanity checks...
+2026-06-09 23:22:28,412 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:22:28,412 - phase1.sanity_checks - ERROR -   Missing 2 tickers
+2026-06-09 23:22:28,450 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:22:28,450 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:22:28,450 - phase1.config - INFO - 
+2026-06-09 23:22:28,450 - phase1.config - INFO - 
+2026-06-09 23:22:28,450 - phase1.config - INFO - Step 4/6: Combining data into multi-index DataFrame...
+2026-06-09 23:22:28,483 - phase1.data_fetcher - INFO - Combined data shape: (1722, 4)
+2026-06-09 23:22:28,483 - phase1.config - INFO - 
+2026-06-09 23:22:28,483 - phase1.config - INFO - Step 5/6: Saving to Parquet...
+2026-06-09 23:22:28,483 - phase1.config - INFO - Using incremental merge mode...
+2026-06-09 23:22:28,483 - phase1.storage - INFO - Existing data found - merging with new data...
+2026-06-09 23:22:28,516 - phase1.storage - INFO -   Shape: (58102, 4)
+2026-06-09 23:22:28,549 - phase1.storage - INFO - Merged data shape: (59824, 4)
+2026-06-09 23:22:28,550 - phase1.storage - INFO -   Existing: 58102 rows
+2026-06-09 23:22:28,550 - phase1.storage - INFO -   New: 1722 rows
+2026-06-09 23:22:28,550 - phase1.storage - INFO -   Combined: 59824 rows
+2026-06-09 23:22:28,637 - phase1.storage - INFO -   File size: 1.16 MB
+2026-06-09 23:22:28,637 - phase1.storage - INFO -   Shape: (59824, 4)
+2026-06-09 23:22:28,638 - phase1.config - INFO - 
+2026-06-09 23:22:28,638 - phase1.config - INFO - Step 6/6: Generating summary report...
+2026-06-09 23:22:28,641 - phase1.config - WARNING - ======================================================================
+2026-06-09 23:22:28,644 - phase1.config - WARNING - ======================================================================

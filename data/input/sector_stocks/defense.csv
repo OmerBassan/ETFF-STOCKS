@@ -1,0 +1,24 @@
+ticker,company_name,index_entry_date,asset_class,sub_sector,notes
+SPY,SPDR S&P 500 ETF,1/1/2000,ETF,market,market_factor_only
+LMT,Lockheed Martin,3/12/1987,Equity,prime_contractor,F-35/missiles/space
+RTX,RTX Corporation,3/12/1987,Equity,prime_contractor,Pratt & Whitney/Raytheon/Collins
+NOC,Northrop Grumman,3/12/1987,Equity,prime_contractor,B-21/cyber/space
+GD,General Dynamics,3/12/1987,Equity,prime_contractor,Gulfstream/combat/IT
+BA,Boeing,3/12/1987,Equity,prime_contractor,defense aircraft/satellites
+HII,Huntington Ingalls,3/31/2011,Equity,prime_contractor,naval shipbuilding
+LHX,L3Harris Technologies,6/29/2019,Equity,prime_contractor,tactical comms/ISR
+LDOS,Leidos Holdings,2/3/2006,Equity,it_services,defense IT/analytics
+SAIC,Science Applications,10/6/2006,Equity,it_services,defense IT/logistics
+BAH,Booz Allen Hamilton,11/20/2008,Equity,it_services,defense consulting/cyber
+CACI,CACI International,3/12/1987,Equity,it_services,defense IT/intelligence
+MANT,ManTech International,2/8/2002,Equity,it_services,defense IT
+DRS,Leonardo DRS,2/1/2023,Equity,subsystems,defense electronics
+TXT,Textron,3/12/1987,Equity,subsystems,Bell helicopters/Cessna/ATAC
+KTOS,Kratos Defense,4/14/2003,Equity,emerging_tech,drones/hypersonics/satellite
+PLTR,Palantir Technologies,9/30/2020,Equity,emerging_tech,defense AI/data analytics
+RCAT,Red Cat Holdings,1/1/2019,Equity,emerging_tech,small military drones
+ACHR,Archer Aviation,9/17/2021,Equity,emerging_tech,air mobility/defense UAM
+JOBY,Joby Aviation,8/11/2021,Equity,emerging_tech,air mobility/defense UAM
+AVAV,AeroVironment,1/26/2007,Equity,emerging_tech,small tactical UAV
+SWBI,Smith & Wesson Brands,9/1/2002,Equity,weapons,small arms/defense
+OLN,Olin Corporation,3/12/1987,Equity,weapons,ammunition/ordnance

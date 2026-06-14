@@ -1,0 +1,11 @@
+2026-06-06 18:09:10,723 - phase1.config - INFO - ======================================================================
+2026-06-06 18:09:10,723 - phase1.config - INFO - PHASE 1: DATA INGESTION PIPELINE
+2026-06-06 18:09:10,723 - phase1.config - INFO - ======================================================================
+2026-06-06 18:09:10,723 - phase1.config - INFO - Configuration:
+2026-06-06 18:09:10,725 - phase1.config - INFO -   Date Range: 2016-01-01 to 2026-02-13
+2026-06-06 18:09:10,725 - phase1.config - INFO -   Batch Size: 10
+2026-06-06 18:09:10,725 - phase1.config - INFO -   Batch Delay: 2.0s
+2026-06-06 18:09:10,725 - phase1.config - INFO - 
+2026-06-06 18:09:10,725 - phase1.config - INFO - Step 1/6: Loading ETF universe...
+2026-06-06 18:09:10,743 - __main__ - ERROR - Missing required columns: ['asset_name', 'inception_date']
+2026-06-06 18:09:10,743 - phase1.config - ERROR - Pipeline failed: Could not load ETF universe

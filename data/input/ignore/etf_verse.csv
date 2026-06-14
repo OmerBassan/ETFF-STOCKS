@@ -1,0 +1,98 @@
+ticker,fund_name,inception_date,sector
+SPY,SPDR S&P 500 ETF Trust,1993-01-22,Equity_Core
+QQQ,Invesco QQQ Trust,1999-03-10,Equity_Tech
+DIA,SPDR Dow Jones Industrial Average ETF,1998-01-14,Equity_Ind
+IWM,iShares Russell 2000 ETF,2000-05-22,Equity_SmallCap
+MDY,SPDR S&P MidCap 400 ETF,1995-05-04,Equity_MidCap
+RSP,Invesco S&P 500 Equal Weight ETF,2003-04-24,Factor_EqualWeight
+IWF,iShares Russell 1000 Growth ETF,2000-05-22,Factor_Growth
+IWD,iShares Russell 1000 Value ETF,2000-05-22,Factor_Value
+VIG,Vanguard Dividend Appreciation ETF,2006-04-21,Factor_Dividend
+USMV,iShares MSCI USA Min Vol Factor ETF,2011-10-18,Factor_LowVol
+XLK,Technology Select Sector SPDR Fund,1998-12-16,Sector_Tech
+SMH,VanEck Semiconductor ETF,2011-12-20,SubSector_Chips
+SKYY,First Trust Cloud Computing ETF,2011-07-05,SubSector_Cloud
+CIBR,First Trust NASDAQ Cybersecurity ETF,2015-07-07,SubSector_Cyber
+IGV,iShares Expanded Tech-Software Sector ETF,2001-07-10,SubSector_Software
+XLF,Financial Select Sector SPDR Fund,1998-12-16,Sector_Finance
+KRE,SPDR S&P Regional Banking ETF,2006-06-19,SubSector_RegionalBanks
+KIE,SPDR S&P Insurance ETF,2006-06-19,SubSector_Insurance
+IAI,iShares U.S. Broker-Dealers & Securities Exchanges ETF,2006-05-01,SubSector_Brokers
+PSP,Invesco Global Listed Private Equity ETF,2006-10-24,SubSector_PrivateEquity
+XLV,Health Care Select Sector SPDR Fund,1998-12-16,Sector_Health
+IBB,iShares Biotechnology ETF,2001-02-05,SubSector_Biotech
+IHI,iShares U.S. Medical Devices ETF,2006-05-01,SubSector_MedDevices
+XLE,Energy Select Sector SPDR Fund,1998-12-16,Sector_Energy
+XOP,SPDR S&P Oil & Gas Exploration & Production ETF,2006-06-19,SubSector_OilExploration
+OIH,VanEck Oil Services ETF,2011-12-20,SubSector_OilServices
+ICLN,iShares Global Clean Energy ETF,2008-06-24,SubSector_CleanEnergy
+XLY,Consumer Discretionary Select Sector SPDR Fund,1998-12-16,Sector_Discretionary
+XRT,SPDR S&P Retail ETF,2006-06-19,SubSector_Retail
+XHB,SPDR S&P Homebuilders ETF,2006-01-31,SubSector_Homebuilders
+XLP,Consumer Staples Select Sector SPDR Fund,1998-12-16,Sector_Staples
+MOO,VanEck Agribusiness ETF,2007-08-31,SubSector_AgriBusiness
+XLI,Industrial Select Sector SPDR Fund,1998-12-16,Sector_Industrial
+ITA,iShares U.S. Aerospace & Defense ETF,2006-05-01,SubSector_Defense
+IYT,iShares Transportation Average ETF,2003-10-06,SubSector_Transport
+IGF,iShares Global Infrastructure ETF,2007-12-10,SubSector_Infrastructure
+PAVE,Global X U.S. Infrastructure Development ETF,2017-03-13,SubSector_InfrastructureUS
+XLU,Utilities Select Sector SPDR Fund,1998-12-16,Sector_Utilities
+PHO,Invesco Water Resources ETF,2005-12-06,SubSector_Water
+XLB,Materials Select Sector SPDR Fund,1998-12-16,Sector_Materials
+LIT,Global X Lithium & Battery Tech ETF,2010-07-22,SubSector_LithiumBattery
+GDX,VanEck Gold Miners ETF,2006-05-22,SubSector_GoldMiners
+SIL,Global X Silver Miners ETF,2010-04-28,SubSector_SilverMiners
+XLRE,Real Estate Select Sector SPDR Fund,2015-10-07,Sector_RealEstate
+VNQ,Vanguard Real Estate ETF,2004-09-23,Sector_RealEstateBroad
+REM,iShares Mortgage Real Estate ETF,2007-05-01,SubSector_MortgageREIT
+ARKK,ARK Innovation ETF,2014-10-31,Thematic_Innovation
+GBTC,Grayscale Bitcoin Trust,2015-05-04,Asset_Crypto_Bitcoin
+EFA,iShares MSCI EAFE ETF,2001-08-14,Global_DevMarkets
+EEM,iShares MSCI Emerging Markets ETF,2003-04-07,Global_Emerging
+ACWI,iShares MSCI ACWI ETF,2008-03-26,Global_AllWorld
+VGK,Vanguard FTSE Europe ETF,2005-03-04,Global_Europe
+EZU,iShares MSCI Eurozone ETF,2000-07-25,Global_Eurozone
+VPL,Vanguard FTSE Pacific ETF,2005-03-04,Global_Pacific
+EWJ,iShares MSCI Japan ETF,1996-03-12,Country_Japan
+FXI,iShares China Large-Cap ETF,2004-10-05,Country_China
+INDA,iShares MSCI India ETF,2012-02-02,Country_India
+EWZ,iShares MSCI Brazil ETF,2000-07-10,Country_Brazil
+EWC,iShares MSCI Canada ETF,1996-03-12,Country_Canada
+EWA,iShares MSCI Australia ETF,1996-03-12,Country_Australia
+EWU,iShares MSCI United Kingdom ETF,1996-03-12,Country_UK
+EWG,iShares MSCI Germany ETF,1996-03-12,Country_Germany
+EWL,iShares MSCI Switzerland ETF,1996-03-12,Country_Swiss
+EWT,iShares MSCI Taiwan ETF,2000-06-20,Country_Taiwan
+EWY,iShares MSCI South Korea ETF,2000-05-09,Country_Korea
+TUR,iShares MSCI Turkey ETF,2008-03-26,Country_Turkey
+RSX,VanEck Russia ETF,2007-04-24,Country_Russia_Legacy
+SHV,iShares Short Treasury Bond ETF,2007-01-05,Fixed_Treasury_Cash
+SHY,iShares 1-3 Year Treasury Bond ETF,2002-07-22,Fixed_Treasury_2y
+IEI,iShares 3-7 Year Treasury Bond ETF,2007-01-05,Fixed_Treasury_5y
+IEF,iShares 7-10 Year Treasury Bond ETF,2002-07-22,Fixed_Treasury_10y
+TLH,iShares 10-20 Year Treasury Bond ETF,2007-01-05,Fixed_Treasury_15y
+TLT,iShares 20+ Year Treasury Bond ETF,2002-07-22,Fixed_Treasury_20y
+GOVT,iShares U.S. Treasury Bond ETF,2012-02-15,Fixed_Treasury_Broad
+TIP,iShares TIPS Bond ETF,2003-12-04,Fixed_Inflation
+LQD,iShares iBoxx Investment Grade Corporate Bond ETF,2002-07-22,Fixed_Corporate_Grade
+HYG,iShares iBoxx High Yield Corporate Bond ETF,2007-04-04,Fixed_Corporate_Junk
+JNK,SPDR Bloomberg High Yield Bond ETF,2007-11-28,Fixed_Corporate_JunkProxy
+BKLN,Invesco Senior Loan ETF,2011-03-03,Fixed_BankLoans
+FALN,iShares Fallen Angels USD Bond ETF,2016-06-14,Fixed_FallenAngels
+AGG,iShares Core U.S. Aggregate Bond ETF,2003-09-22,Fixed_Bond_Core
+BND,Vanguard Total Bond Market ETF,2007-04-03,Fixed_Bond_Total
+MUB,iShares National Muni Bond ETF,2007-09-07,Fixed_Muni
+EMB,iShares J.P. Morgan USD Emerging Markets Bond ETF,2007-12-17,Fixed_EmergingBond
+GLD,SPDR Gold Shares,2004-11-18,Commodity_Gold
+SLV,iShares Silver Trust,2006-04-28,Commodity_Silver
+PALL,abrdn Physical Palladium Shares ETF,2010-01-08,Commodity_Palladium
+USO,United States Oil Fund,2006-04-10,Commodity_Oil
+UNG,United States Natural Gas Fund,2007-04-18,Commodity_Gas
+DBA,Invesco DB Agriculture Fund,2007-01-05,Commodity_Agri
+UUP,Invesco DB US Dollar Index Bullish Fund,2007-02-20,Currency_Dollar
+FXE,Invesco CurrencyShares Euro Trust,2005-12-12,Currency_Euro
+FXY,Invesco CurrencyShares Japanese Yen Trust,2007-02-12,Currency_Yen
+FXB,Invesco CurrencyShares British Pound Sterling Trust,2006-06-21,Currency_Pound
+FXA,Invesco CurrencyShares Australian Dollar Trust,2006-06-21,Currency_AusDollar
+FXC,Invesco CurrencyShares Canadian Dollar Trust,2006-06-21,Currency_CadDollar
+CEW,WisdomTree Emerging Currency Strategy Fund,2009-05-06,Currency_Emerging

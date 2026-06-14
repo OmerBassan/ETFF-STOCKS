@@ -1,0 +1,61 @@
+ticker,company_name,index_entry_date,asset_class,sub_sector,notes
+SPY,SPDR S&P 500 ETF,1/1/2000,ETF,market,market_factor_only
+USB,U.S. Bancorp,6/19/2006,Equity,regional_banks,large_cap
+PNC,PNC Financial Services,6/19/2006,Equity,regional_banks,large_cap
+TFC,Truist Financial,6/19/2006,Equity,regional_banks,large_cap
+FITB,Fifth Third Bancorp,6/19/2006,Equity,regional_banks,large_cap
+MTB,M&T Bank,6/19/2006,Equity,regional_banks,large_cap
+CFG,Citizens Financial Group,9/24/2014,Equity,regional_banks,large_cap
+HBAN,Huntington Bancshares,6/19/2006,Equity,regional_banks,large_cap
+RF,Regions Financial,6/19/2006,Equity,regional_banks,large_cap
+KEY,KeyCorp,6/19/2006,Equity,regional_banks,large_cap
+FCNCA,First Citizens BancShares,6/19/2006,Equity,regional_banks,large_cap
+EWBC,East West Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+ZION,Zions Bancorporation,6/19/2006,Equity,regional_banks,high_liquidity
+WAL,Western Alliance Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+CMA,Comerica Inc,6/19/2006,Equity,regional_banks,high_liquidity
+VLY,Valley National Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+FHN,First Horizon,6/19/2006,Equity,regional_banks,high_liquidity
+FLG,Flagstar Financial,6/19/2006,Equity,regional_banks,high_liquidity
+BPOP,Popular Inc,6/19/2006,Equity,regional_banks,high_liquidity
+UMBF,UMB Financial,6/19/2006,Equity,regional_banks,high_liquidity
+WTFC,Wintrust Financial,6/19/2006,Equity,regional_banks,high_liquidity
+PNFP,Pinnacle Financial,6/19/2006,Equity,regional_banks,high_liquidity
+TCBI,Texas Capital Bancshares,6/19/2006,Equity,regional_banks,high_liquidity
+ASB,Associated Banc-Corp,6/19/2006,Equity,regional_banks,high_liquidity
+BOKF,BOK Financial,6/19/2006,Equity,regional_banks,high_liquidity
+CBSH,Commerce Bancshares,6/19/2006,Equity,regional_banks,high_liquidity
+CFR,Cullen/Frost Bankers,6/19/2006,Equity,regional_banks,high_liquidity
+COLB,Columbia Banking System,6/19/2006,Equity,regional_banks,high_liquidity
+CUBI,Customers Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+FNB,F.N.B. Corporation,6/19/2006,Equity,regional_banks,high_liquidity
+HOMB,Home BancShares,6/19/2006,Equity,regional_banks,high_liquidity
+OZK,Bank OZK,6/19/2006,Equity,regional_banks,high_liquidity
+BANC,Banc of California,6/19/2006,Equity,regional_banks,high_liquidity
+PB,Prosperity Bancshares,6/19/2006,Equity,regional_banks,high_liquidity
+SFNC,Simmons First National,6/19/2006,Equity,regional_banks,high_liquidity
+STBA,S&T Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+TCBK,TriCo Bancshares,6/19/2006,Equity,regional_banks,high_liquidity
+TFSL,TFS Financial,6/19/2006,Equity,regional_banks,high_liquidity
+TRMK,Trustmark Corp,6/19/2006,Equity,regional_banks,high_liquidity
+UCB,United Community Banks,6/19/2006,Equity,regional_banks,high_liquidity
+ONB,Old National Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+WSBC,WesBanco Inc,6/19/2006,Equity,regional_banks,high_liquidity
+FBP,First BanCorp,6/19/2006,Equity,regional_banks,high_liquidity
+CNOB,ConnectOne Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+CADE,Cadence Bank,6/19/2006,Equity,regional_banks,high_liquidity
+CVBF,CVB Financial,6/19/2006,Equity,regional_banks,high_liquidity
+BHLB,Berkshire Hills Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+EBC,Eastern Bankshares,10/15/2020,Equity,regional_banks,high_liquidity
+EFSC,Enterprise Financial,6/19/2006,Equity,regional_banks,high_liquidity
+HOPE,Hope Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+FFIN,First Financial Bankshares,6/19/2006,Equity,regional_banks,high_liquidity
+WSFS,WSFS Financial,6/19/2006,Equity,regional_banks,high_liquidity
+INDB,Independent Bank Corp,6/19/2006,Equity,regional_banks,high_liquidity
+IBOC,International Bancshares,6/19/2006,Equity,regional_banks,high_liquidity
+TOWN,TowneBank,6/19/2006,Equity,regional_banks,high_liquidity
+FIBK,First Interstate BancSystem,6/19/2006,Equity,regional_banks,high_liquidity
+NWBI,Northwest Bancshares,6/19/2006,Equity,regional_banks,high_liquidity
+PRK,Park National,6/19/2006,Equity,regional_banks,high_liquidity
+GBCI,Glacier Bancorp,6/19/2006,Equity,regional_banks,high_liquidity
+CATY,Cathay General Bancorp,6/19/2006,Equity,regional_banks,high_liquidity

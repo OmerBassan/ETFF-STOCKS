@@ -1,0 +1,18 @@
+2026-06-06 18:08:27,100 - phase1.config - INFO - ======================================================================
+2026-06-06 18:08:27,100 - phase1.config - INFO - PHASE 1: DATA INGESTION PIPELINE
+2026-06-06 18:08:27,109 - phase1.config - INFO - ======================================================================
+2026-06-06 18:08:27,109 - phase1.config - INFO - Configuration:
+2026-06-06 18:08:27,109 - phase1.config - INFO -   Date Range: 2016-01-01 to 2026-02-13
+2026-06-06 18:08:27,109 - phase1.config - INFO -   Batch Size: 10
+2026-06-06 18:08:27,109 - phase1.config - INFO -   Batch Delay: 2.0s
+2026-06-06 18:08:27,110 - phase1.config - INFO - 
+2026-06-06 18:08:27,110 - phase1.config - INFO - Step 1/6: Loading ETF universe...
+2026-06-06 18:08:27,156 - phase1.config - INFO - Loaded 97 tickers
+2026-06-06 18:08:27,156 - phase1.config - INFO - 
+2026-06-06 18:08:27,393 - phase1.storage - INFO -   Shape: (256177, 4)
+2026-06-06 18:08:27,399 - phase1.storage - INFO - Latest date in existing data: 2026-02-13
+2026-06-06 18:08:27,404 - phase1.config - INFO -   Latest date in file: 2026-02-13
+2026-06-06 18:08:27,404 - phase1.config - INFO -   Configured start date: 2016-01-01
+2026-06-06 18:08:27,407 - phase1.config - INFO -   Fetching data from: 2026-02-14 to 2026-02-13
+2026-06-06 18:08:27,412 - phase1.config - INFO - ======================================================================
+2026-06-06 18:08:27,412 - phase1.config - INFO - ======================================================================

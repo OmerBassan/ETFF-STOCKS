@@ -1,0 +1,40 @@
+[CAUSAL-GUARD] OK — phase2_20260613_150724.log (grouping=semiconductors, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+[CAUSAL-GUARD] OK — phase2_20260613_151504.log (grouping=grid, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+[CAUSAL-GUARD] OK — phase2_20260613_152921.log (grouping=regional_banks, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+[CAUSAL-GUARD] OK — phase2_20260613_152706.log (grouping=utilities, [CAUSAL])
+
+  !! WARNING: checkpoint is from epoch 9 of training (patience=?, target up to 100). OOS results at epoch 9 are unreliable — download best_model.pt from Colab once training completes.
+
+============================================================
+  FOLD 3 — rank-IC vs realized horizon (pooled sectors)
+============================================================
+   H(days)    meanIC  IC>0 rate  sectordays
+         5   -0.0123     45.3%        1322
+        10   -0.0139     44.9%        1302
+        20   -0.0248     45.0%        1262
+        40   -0.0108     48.3%        1182
+        60   -0.0078     44.9%        1102
+
+[CAUSAL-GUARD] OK — phase2_20260613_150724.log (grouping=semiconductors, [CAUSAL])
+[CAUSAL-GUARD] OK — phase2_20260613_151504.log (grouping=grid, [CAUSAL])
+[CAUSAL-GUARD] OK — phase2_20260613_152921.log (grouping=regional_banks, [CAUSAL])
+[CAUSAL-GUARD] OK — phase2_20260613_152706.log (grouping=utilities, [CAUSAL])
+============================================================
+  FOLD 4 — rank-IC vs realized horizon (pooled sectors)
+============================================================
+   H(days)    meanIC  IC>0 rate  sectordays
+         5   -0.0154     45.5%        1322
+        10   -0.0173     44.5%        1302
+        20   -0.0314     42.4%        1262
+        40   -0.0268     44.2%        1182
+        60   -0.0213     41.7%        1102
+

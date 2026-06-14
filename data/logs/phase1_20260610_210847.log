@@ -1,0 +1,74 @@
+2026-06-10 21:08:47,457 - phase1.config - INFO - ======================================================================
+2026-06-10 21:08:47,458 - phase1.config - INFO - PHASE 1: DATA INGESTION PIPELINE
+2026-06-10 21:08:47,458 - phase1.config - INFO - ======================================================================
+2026-06-10 21:08:47,458 - phase1.config - INFO - Configuration:
+2026-06-10 21:08:47,458 - phase1.config - INFO -   Date Range: 2016-01-01 to 2026-06-10
+2026-06-10 21:08:47,458 - phase1.config - INFO -   Batch Size: 10
+2026-06-10 21:08:47,458 - phase1.config - INFO -   Batch Delay: 2.0s
+2026-06-10 21:08:47,458 - phase1.config - INFO - 
+2026-06-10 21:08:47,458 - phase1.config - INFO - Step 1/6: Loading ETF universe...
+2026-06-10 21:08:47,486 - phase1.config - INFO - Loaded 31 tickers
+2026-06-10 21:08:47,486 - phase1.config - INFO - 
+2026-06-10 21:08:47,488 - phase1.config - INFO - 
+2026-06-10 21:08:47,488 - phase1.config - INFO - Step 2/6: Fetching historical data from Yahoo Finance...
+2026-06-10 21:08:47,529 - phase1.data_fetcher - INFO - DataFetcher initialized: 2016-01-01 to 2026-06-10
+2026-06-10 21:08:47,529 - phase1.data_fetcher - INFO - Trading days in range: 2724
+2026-06-10 21:08:47,530 - phase1.data_fetcher - INFO - Starting to fetch 31 tickers in batches of 10
+2026-06-10 21:08:47,530 - phase1.data_fetcher - INFO - Processing batch 1/4
+2026-06-10 21:08:48,722 - phase1.data_fetcher - INFO - SPY: Successfully fetched 2724 days
+2026-06-10 21:08:49,356 - phase1.data_fetcher - INFO - NEE: Successfully fetched 2724 days
+2026-06-10 21:08:50,053 - phase1.data_fetcher - INFO - SO: Successfully fetched 2724 days
+2026-06-10 21:08:50,641 - phase1.data_fetcher - INFO - DUK: Successfully fetched 2724 days
+2026-06-10 21:08:51,140 - phase1.data_fetcher - INFO - CEG: Successfully fetched 2724 days
+2026-06-10 21:08:51,867 - phase1.data_fetcher - INFO - AEP: Successfully fetched 2724 days
+2026-06-10 21:08:52,673 - phase1.data_fetcher - INFO - SRE: Successfully fetched 2724 days
+2026-06-10 21:08:53,341 - phase1.data_fetcher - INFO - D: Successfully fetched 2724 days
+2026-06-10 21:08:53,980 - phase1.data_fetcher - INFO - ETR: Successfully fetched 2724 days
+2026-06-10 21:08:54,547 - phase1.data_fetcher - INFO - VST: Successfully fetched 2724 days
+2026-06-10 21:08:54,548 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-10 21:08:56,548 - phase1.data_fetcher - INFO - Processing batch 2/4
+2026-06-10 21:08:57,255 - phase1.data_fetcher - INFO - EXC: Successfully fetched 2724 days
+2026-06-10 21:08:57,941 - phase1.data_fetcher - INFO - XEL: Successfully fetched 2724 days
+2026-06-10 21:08:58,603 - phase1.data_fetcher - INFO - PEG: Successfully fetched 2724 days
+2026-06-10 21:08:59,372 - phase1.data_fetcher - INFO - ED: Successfully fetched 2724 days
+2026-06-10 21:09:00,022 - phase1.data_fetcher - INFO - PCG: Successfully fetched 2724 days
+2026-06-10 21:09:00,672 - phase1.data_fetcher - INFO - WEC: Successfully fetched 2724 days
+2026-06-10 21:09:01,423 - phase1.data_fetcher - INFO - DTE: Successfully fetched 2724 days
+2026-06-10 21:09:02,005 - phase1.data_fetcher - INFO - AEE: Successfully fetched 2724 days
+2026-06-10 21:09:02,567 - phase1.data_fetcher - INFO - NRG: Successfully fetched 2724 days
+2026-06-10 21:09:03,233 - phase1.data_fetcher - INFO - ATO: Successfully fetched 2724 days
+2026-06-10 21:09:03,234 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-10 21:09:05,235 - phase1.data_fetcher - INFO - Processing batch 3/4
+2026-06-10 21:09:05,973 - phase1.data_fetcher - INFO - EIX: Successfully fetched 2724 days
+2026-06-10 21:09:06,608 - phase1.data_fetcher - INFO - AWK: Successfully fetched 2724 days
+2026-06-10 21:09:07,297 - phase1.data_fetcher - INFO - CMS: Successfully fetched 2724 days
+2026-06-10 21:09:07,945 - phase1.data_fetcher - INFO - PNW: Successfully fetched 2724 days
+2026-06-10 21:09:08,656 - phase1.data_fetcher - INFO - CNP: Successfully fetched 2724 days
+2026-06-10 21:09:09,281 - phase1.data_fetcher - INFO - NI: Successfully fetched 2724 days
+2026-06-10 21:09:09,925 - phase1.data_fetcher - INFO - EVRG: Successfully fetched 2724 days
+2026-06-10 21:09:10,606 - phase1.data_fetcher - INFO - LNT: Successfully fetched 2724 days
+2026-06-10 21:09:11,046 - phase1.data_fetcher - INFO - AES: Successfully fetched 2724 days
+2026-06-10 21:09:11,754 - phase1.data_fetcher - INFO - ES: Successfully fetched 2724 days
+2026-06-10 21:09:11,754 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-10 21:09:13,756 - phase1.data_fetcher - INFO - Processing batch 4/4
+2026-06-10 21:09:14,377 - phase1.data_fetcher - INFO - FE: Successfully fetched 2724 days
+2026-06-10 21:09:14,378 - phase1.data_fetcher - INFO - Fetch complete: 31/31 tickers successful
+2026-06-10 21:09:14,378 - phase1.config - INFO - 
+2026-06-10 21:09:14,378 - phase1.config - INFO - Step 3/6: Running sanity checks...
+2026-06-10 21:09:14,378 - phase1.sanity_checks - INFO - ============================================================
+2026-06-10 21:09:14,378 - phase1.sanity_checks - INFO - Running sanity checks...
+2026-06-10 21:09:14,378 - phase1.sanity_checks - INFO - ============================================================
+2026-06-10 21:09:14,391 - phase1.sanity_checks - WARNING -   CEG: 40.4% coverage (below 80.0%)
+2026-06-10 21:09:14,394 - phase1.sanity_checks - INFO - ============================================================
+2026-06-10 21:09:14,394 - phase1.sanity_checks - INFO - ============================================================
+2026-06-10 21:09:14,394 - phase1.config - INFO - 
+2026-06-10 21:09:14,395 - phase1.config - INFO - 
+2026-06-10 21:09:14,395 - phase1.config - INFO - Step 4/6: Combining data into multi-index DataFrame...
+2026-06-10 21:09:14,430 - phase1.data_fetcher - INFO - Combined data shape: (84444, 4)
+2026-06-10 21:09:14,432 - phase1.config - INFO - 
+2026-06-10 21:09:14,432 - phase1.config - INFO - Step 5/6: Saving to Parquet...
+2026-06-10 21:09:14,432 - phase1.config - INFO - Using full replacement mode...
+2026-06-10 21:09:14,571 - phase1.storage - INFO -   File size: 1.54 MB
+2026-06-10 21:09:14,571 - phase1.storage - INFO -   Shape: (84444, 4)
+2026-06-10 21:09:14,571 - phase1.config - INFO - 
+2026-06-10 21:09:14,571 - phase1.config - INFO - Step 6/6: Generating summary report...

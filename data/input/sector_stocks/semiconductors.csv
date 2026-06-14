@@ -1,0 +1,36 @@
+ticker,company_name,index_entry_date,asset_class,sub_sector,notes
+SPY,SPDR S&P 500 ETF,1/1/2000,ETF,market,market_factor_only
+NVDA,NVIDIA Corporation,1/22/1999,Equity,fabless,GPU/AI leader
+AMD,Advanced Micro Devices,3/12/1987,Equity,fabless,CPU/GPU
+QCOM,Qualcomm,12/13/1991,Equity,fabless,mobile/RF
+AVGO,Broadcom Inc,8/6/2009,Equity,fabless,diversified semi
+MRVL,Marvell Technology,6/27/2000,Equity,fabless,networking/storage semi
+MPWR,Monolithic Power Systems,5/4/2004,Equity,fabless,power management
+SWKS,Skyworks Solutions,6/25/2002,Equity,fabless,RF semi (mobile)
+QRVO,Qorvo,1/2/2015,Equity,fabless,RF semi (mobile)
+CRUS,Cirrus Logic,7/23/1992,Equity,fabless,audio chips (Apple)
+SLAB,Silicon Laboratories,3/24/2000,Equity,fabless,IoT/wireless chips
+AMBA,Ambarella,10/12/2012,Equity,fabless,video AI chips
+POWI,Power Integrations,11/7/1997,Equity,fabless,power conversion ICs
+SMTC,Semtech Corporation,11/3/1994,Equity,fabless,analog/IoT semi
+RMBS,Rambus,5/15/1997,Equity,fabless,memory interface chips
+AMAT,Applied Materials,3/12/1987,Equity,equipment,semiconductor equipment
+ASML,ASML Holding,3/17/1995,Equity,equipment,EUV lithography (critical)
+LRCX,Lam Research,5/18/1993,Equity,equipment,etch/deposition equipment
+KLAC,KLA Corporation,5/18/1993,Equity,equipment,process control equipment
+ENTG,Entegris,7/11/2000,Equity,equipment,semiconductor materials
+MKSI,MKS Instruments,7/1/1999,Equity,equipment,process instruments
+ONTO,Onto Innovation,10/25/2019,Equity,equipment,metrology equipment
+ACLS,Axcelis Technologies,6/9/2000,Equity,equipment,ion implant equipment
+FORM,FormFactor,6/12/2003,Equity,equipment,wafer probe cards
+INTC,Intel Corporation,3/12/1987,Equity,idm_foundry,legacy CPU (IDM)
+TSM,Taiwan Semiconductor,10/8/1997,Equity,idm_foundry,largest foundry
+GFS,GlobalFoundries,10/28/2021,Equity,idm_foundry,foundry
+WOLF,Wolfspeed,2/10/1993,Equity,idm_foundry,SiC/GaN power semi
+TXN,Texas Instruments,3/12/1987,Equity,idm_foundry,analog/embedded (IDM)
+ADI,Analog Devices,3/12/1987,Equity,idm_foundry,analog/mixed-signal (fablite)
+ON,ON Semiconductor,5/2/2000,Equity,idm_foundry,power/sensing (IDM)
+NXPI,NXP Semiconductors,8/6/2010,Equity,idm_foundry,automotive/IoT semi (IDM)
+MCHP,Microchip Technology,2/25/1993,Equity,idm_foundry,MCU/embedded (IDM)
+DIOD,Diodes Incorporated,6/2/1995,Equity,idm_foundry,discrete/analog semi
+SITM,SiTime Corporation,11/22/2019,Equity,idm_foundry,MEMS timing semi

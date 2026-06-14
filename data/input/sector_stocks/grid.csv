@@ -1,0 +1,25 @@
+ticker,company_name,index_entry_date,asset_class,sub_sector,notes
+SPY,SPDR S&P 500 ETF,1/1/2000,ETF,market,market_factor_only
+PWR,Quanta Services,2/4/2000,Equity,construction_services,electric/pipeline construction
+EME,EMCOR Group,12/19/1994,Equity,construction_services,mechanical/electrical construction
+MYR,MYR Group,4/22/2009,Equity,construction_services,electric construction specialist
+AEIS,Advanced Energy,11/22/1995,Equity,construction_services,power solutions
+MTZ,MasTec,3/12/1987,Equity,construction_services,utility infrastructure
+ETN,Eaton Corporation,3/12/1987,Equity,electrical_equipment,power management/switchgear
+AME,AMETEK,3/12/1987,Equity,electrical_equipment,electronic instruments/motors
+ROP,Roper Technologies,3/12/1987,Equity,electrical_equipment,industrial software/flow meters
+HUBB,Hubbell,3/12/1987,Equity,electrical_equipment,electrical products/utility solutions
+AYI,Acuity Brands,11/30/2001,Equity,electrical_equipment,intelligent lighting/controls
+FTV,Fortive Corporation,7/2/2016,Equity,electrical_equipment,instrumentation/utilities
+OTIS,Otis Worldwide,4/3/2020,Equity,electrical_equipment,elevators/escalators
+IR,Ingersoll Rand,3/1/2020,Equity,electrical_equipment,industrial/HVAC
+VRT,Vertiv Holdings,2/10/2020,Equity,data_center_power,data center power/cooling
+CDRE,Cadre Holdings,10/22/2021,Equity,data_center_power,safety equipment
+BW,Babcock & Wilcox,3/12/1987,Equity,power_generation,nuclear/renewable energy systems
+CWEN,Clearway Energy,7/16/2012,Equity,power_generation,renewable power generation
+NEP,NextEra Energy Partners,6/18/2014,Equity,power_generation,clean energy limited partnership
+AES,AES Corporation,3/12/1987,Equity,power_generation,global power generation
+SPWR,SunPower,11/18/2005,Equity,solar,solar technology
+FSLR,First Solar,11/17/2006,Equity,solar,thin-film solar modules
+ENPH,Enphase Energy,3/30/2012,Equity,solar,microinverters/energy management
+SEDG,SolarEdge Technologies,3/26/2015,Equity,solar,power optimizers/inverters

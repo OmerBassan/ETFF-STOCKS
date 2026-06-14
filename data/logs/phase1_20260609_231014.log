@@ -1,0 +1,132 @@
+2026-06-09 23:10:14,307 - phase1.config - INFO - ======================================================================
+2026-06-09 23:10:14,307 - phase1.config - INFO - PHASE 1: DATA INGESTION PIPELINE
+2026-06-09 23:10:14,309 - phase1.config - INFO - ======================================================================
+2026-06-09 23:10:14,309 - phase1.config - INFO - Configuration:
+2026-06-09 23:10:14,310 - phase1.config - INFO -   Date Range: 2016-01-01 to 2026-06-09
+2026-06-09 23:10:14,310 - phase1.config - INFO -   Batch Size: 10
+2026-06-09 23:10:14,312 - phase1.config - INFO -   Batch Delay: 2.0s
+2026-06-09 23:10:14,312 - phase1.config - INFO - 
+2026-06-09 23:10:14,315 - phase1.config - INFO - Step 1/6: Loading ETF universe...
+2026-06-09 23:10:14,338 - __main__ - WARNING - Legacy ETF columns not present (sector CSV): ['asset_name', 'inception_date']
+2026-06-09 23:10:14,347 - phase1.config - INFO - Loaded 60 tickers
+2026-06-09 23:10:14,347 - phase1.config - INFO - 
+2026-06-09 23:10:14,564 - phase1.storage - INFO -   Shape: (150537, 4)
+2026-06-09 23:10:14,568 - phase1.storage - INFO - Latest date in existing data: 2026-02-13
+2026-06-09 23:10:14,574 - phase1.config - INFO -   Latest date in file: 2026-02-13
+2026-06-09 23:10:14,576 - phase1.config - INFO -   Configured start date: 2016-01-01
+2026-06-09 23:10:14,580 - phase1.config - INFO -   Fetching data from: 2026-02-14 to 2026-06-09
+2026-06-09 23:10:14,582 - phase1.config - INFO - 
+2026-06-09 23:10:14,582 - phase1.config - INFO - Step 2/6: Fetching historical data from Yahoo Finance...
+2026-06-09 23:10:14,585 - phase1.data_fetcher - INFO - DataFetcher initialized: 2026-02-14 to 2026-06-09
+2026-06-09 23:10:14,585 - phase1.data_fetcher - INFO - Trading days in range: 82
+2026-06-09 23:10:14,585 - phase1.data_fetcher - INFO - Starting to fetch 60 tickers in batches of 10
+2026-06-09 23:10:14,585 - phase1.data_fetcher - INFO - Processing batch 1/6
+2026-06-09 23:10:18,953 - phase1.data_fetcher - INFO - SPY: Successfully fetched 82 days
+2026-06-09 23:10:20,602 - phase1.data_fetcher - INFO - USB: Successfully fetched 82 days
+2026-06-09 23:10:21,603 - phase1.data_fetcher - INFO - PNC: Successfully fetched 82 days
+2026-06-09 23:10:22,578 - phase1.data_fetcher - INFO - TFC: Successfully fetched 82 days
+2026-06-09 23:10:23,357 - phase1.data_fetcher - INFO - FITB: Successfully fetched 82 days
+2026-06-09 23:10:25,403 - phase1.data_fetcher - INFO - MTB: Successfully fetched 82 days
+2026-06-09 23:10:26,132 - phase1.data_fetcher - INFO - CFG: Successfully fetched 82 days
+2026-06-09 23:10:28,440 - phase1.data_fetcher - INFO - HBAN: Successfully fetched 82 days
+2026-06-09 23:10:30,383 - phase1.data_fetcher - INFO - RF: Successfully fetched 82 days
+2026-06-09 23:10:31,602 - phase1.data_fetcher - INFO - KEY: Successfully fetched 82 days
+2026-06-09 23:10:31,606 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 23:10:33,610 - phase1.data_fetcher - INFO - Processing batch 2/6
+2026-06-09 23:10:34,642 - phase1.data_fetcher - INFO - FCNCA: Successfully fetched 82 days
+2026-06-09 23:10:35,404 - phase1.data_fetcher - INFO - EWBC: Successfully fetched 82 days
+2026-06-09 23:10:37,301 - phase1.data_fetcher - INFO - ZION: Successfully fetched 82 days
+2026-06-09 23:10:40,033 - phase1.data_fetcher - INFO - WAL: Successfully fetched 82 days
+2026-06-09 23:10:43,028 - yfinance - ERROR - HTTP Error 404: 
+2026-06-09 23:10:43,584 - yfinance - ERROR - 
+1 Failed download:
+2026-06-09 23:10:43,587 - yfinance - ERROR - ['CMA']: YFTzMissingError('possibly delisted; no timezone found')
+2026-06-09 23:10:43,618 - phase1.data_fetcher - WARNING - CMA: No data returned from Yahoo Finance
+2026-06-09 23:10:44,552 - phase1.data_fetcher - INFO - VLY: Successfully fetched 82 days
+2026-06-09 23:10:46,170 - phase1.data_fetcher - INFO - FHN: Successfully fetched 82 days
+2026-06-09 23:10:48,347 - phase1.data_fetcher - INFO - FLG: Successfully fetched 82 days
+2026-06-09 23:10:50,999 - phase1.data_fetcher - INFO - BPOP: Successfully fetched 82 days
+2026-06-09 23:10:52,033 - phase1.data_fetcher - INFO - UMBF: Successfully fetched 82 days
+2026-06-09 23:10:52,037 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 23:10:54,039 - phase1.data_fetcher - INFO - Processing batch 3/6
+2026-06-09 23:10:55,534 - phase1.data_fetcher - INFO - WTFC: Successfully fetched 82 days
+2026-06-09 23:10:56,469 - phase1.data_fetcher - INFO - PNFP: Successfully fetched 82 days
+2026-06-09 23:10:57,050 - phase1.data_fetcher - INFO - TCBI: Successfully fetched 82 days
+2026-06-09 23:10:57,708 - phase1.data_fetcher - INFO - ASB: Successfully fetched 82 days
+2026-06-09 23:10:58,674 - phase1.data_fetcher - INFO - BOKF: Successfully fetched 82 days
+2026-06-09 23:11:00,407 - phase1.data_fetcher - INFO - CBSH: Successfully fetched 82 days
+2026-06-09 23:11:04,520 - phase1.data_fetcher - INFO - CFR: Successfully fetched 82 days
+2026-06-09 23:11:05,166 - phase1.data_fetcher - INFO - COLB: Successfully fetched 82 days
+2026-06-09 23:11:05,592 - phase1.data_fetcher - INFO - CUBI: Successfully fetched 82 days
+2026-06-09 23:11:07,567 - phase1.data_fetcher - INFO - FNB: Successfully fetched 82 days
+2026-06-09 23:11:07,572 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 23:11:09,573 - phase1.data_fetcher - INFO - Processing batch 4/6
+2026-06-09 23:11:11,995 - phase1.data_fetcher - INFO - HOMB: Successfully fetched 82 days
+2026-06-09 23:11:12,521 - phase1.data_fetcher - INFO - OZK: Successfully fetched 82 days
+2026-06-09 23:11:13,148 - phase1.data_fetcher - INFO - BANC: Successfully fetched 82 days
+2026-06-09 23:11:13,767 - phase1.data_fetcher - INFO - PB: Successfully fetched 82 days
+2026-06-09 23:11:14,727 - phase1.data_fetcher - INFO - SFNC: Successfully fetched 82 days
+2026-06-09 23:11:15,400 - phase1.data_fetcher - INFO - STBA: Successfully fetched 82 days
+2026-06-09 23:11:16,867 - phase1.data_fetcher - INFO - TCBK: Successfully fetched 82 days
+2026-06-09 23:11:17,629 - phase1.data_fetcher - INFO - TFSL: Successfully fetched 82 days
+2026-06-09 23:11:18,576 - phase1.data_fetcher - INFO - TRMK: Successfully fetched 82 days
+2026-06-09 23:11:19,256 - phase1.data_fetcher - INFO - UCB: Successfully fetched 82 days
+2026-06-09 23:11:19,263 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 23:11:21,270 - phase1.data_fetcher - INFO - Processing batch 5/6
+2026-06-09 23:11:24,206 - phase1.data_fetcher - INFO - ONB: Successfully fetched 82 days
+2026-06-09 23:11:26,424 - phase1.data_fetcher - INFO - WSBC: Successfully fetched 82 days
+2026-06-09 23:11:28,700 - phase1.data_fetcher - INFO - FBP: Successfully fetched 82 days
+2026-06-09 23:11:31,463 - phase1.data_fetcher - INFO - CNOB: Successfully fetched 82 days
+2026-06-09 23:11:34,206 - yfinance - ERROR - HTTP Error 404: 
+2026-06-09 23:11:34,993 - yfinance - ERROR - 
+1 Failed download:
+2026-06-09 23:11:34,998 - yfinance - ERROR - ['CADE']: YFTzMissingError('possibly delisted; no timezone found')
+2026-06-09 23:11:35,004 - phase1.data_fetcher - WARNING - CADE: No data returned from Yahoo Finance
+2026-06-09 23:11:38,986 - phase1.data_fetcher - INFO - CVBF: Successfully fetched 82 days
+2026-06-09 23:11:40,616 - yfinance - ERROR - 
+1 Failed download:
+2026-06-09 23:11:40,618 - yfinance - ERROR - ['BHLB']: YFTzMissingError('possibly delisted; no timezone found')
+2026-06-09 23:11:40,628 - phase1.data_fetcher - WARNING - BHLB: No data returned from Yahoo Finance
+2026-06-09 23:11:42,127 - phase1.data_fetcher - INFO - EBC: Successfully fetched 82 days
+2026-06-09 23:11:42,881 - phase1.data_fetcher - INFO - EFSC: Successfully fetched 82 days
+2026-06-09 23:11:46,807 - phase1.data_fetcher - INFO - HOPE: Successfully fetched 82 days
+2026-06-09 23:11:46,811 - phase1.data_fetcher - INFO - Waiting 2.0s before next batch...
+2026-06-09 23:11:48,813 - phase1.data_fetcher - INFO - Processing batch 6/6
+2026-06-09 23:11:49,521 - phase1.data_fetcher - INFO - FFIN: Successfully fetched 82 days
+2026-06-09 23:11:49,945 - phase1.data_fetcher - INFO - WSFS: Successfully fetched 82 days
+2026-06-09 23:11:51,409 - phase1.data_fetcher - INFO - INDB: Successfully fetched 82 days
+2026-06-09 23:11:52,112 - phase1.data_fetcher - INFO - IBOC: Successfully fetched 82 days
+2026-06-09 23:11:52,855 - phase1.data_fetcher - INFO - TOWN: Successfully fetched 82 days
+2026-06-09 23:11:54,691 - phase1.data_fetcher - INFO - FIBK: Successfully fetched 82 days
+2026-06-09 23:11:55,712 - phase1.data_fetcher - INFO - NWBI: Successfully fetched 82 days
+2026-06-09 23:11:56,383 - phase1.data_fetcher - INFO - PRK: Successfully fetched 82 days
+2026-06-09 23:11:57,265 - phase1.data_fetcher - INFO - GBCI: Successfully fetched 82 days
+2026-06-09 23:11:58,021 - phase1.data_fetcher - INFO - CATY: Successfully fetched 82 days
+2026-06-09 23:11:58,025 - phase1.data_fetcher - INFO - Fetch complete: 57/60 tickers successful
+2026-06-09 23:11:58,025 - phase1.config - INFO - 
+2026-06-09 23:11:58,027 - phase1.config - INFO - Step 3/6: Running sanity checks...
+2026-06-09 23:11:58,029 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:11:58,029 - phase1.sanity_checks - INFO - Running sanity checks...
+2026-06-09 23:11:58,029 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:11:58,044 - phase1.sanity_checks - ERROR -   Missing 3 tickers
+2026-06-09 23:11:58,219 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:11:58,236 - phase1.sanity_checks - INFO - ============================================================
+2026-06-09 23:11:58,236 - phase1.config - INFO - 
+2026-06-09 23:11:58,251 - phase1.config - INFO - 
+2026-06-09 23:11:58,251 - phase1.config - INFO - Step 4/6: Combining data into multi-index DataFrame...
+2026-06-09 23:11:58,385 - phase1.data_fetcher - INFO - Combined data shape: (4674, 4)
+2026-06-09 23:11:58,387 - phase1.config - INFO - 
+2026-06-09 23:11:58,387 - phase1.config - INFO - Step 5/6: Saving to Parquet...
+2026-06-09 23:11:58,389 - phase1.config - INFO - Using incremental merge mode...
+2026-06-09 23:11:58,389 - phase1.storage - INFO - Existing data found - merging with new data...
+2026-06-09 23:11:58,526 - phase1.storage - INFO -   Shape: (150537, 4)
+2026-06-09 23:11:58,583 - phase1.storage - INFO - Merged data shape: (155211, 4)
+2026-06-09 23:11:58,583 - phase1.storage - INFO -   Existing: 150537 rows
+2026-06-09 23:11:58,585 - phase1.storage - INFO -   New: 4674 rows
+2026-06-09 23:11:58,587 - phase1.storage - INFO -   Combined: 155211 rows
+2026-06-09 23:11:58,932 - phase1.storage - INFO -   File size: 2.45 MB
+2026-06-09 23:11:58,932 - phase1.storage - INFO -   Shape: (155211, 4)
+2026-06-09 23:11:58,936 - phase1.config - INFO - 
+2026-06-09 23:11:58,936 - phase1.config - INFO - Step 6/6: Generating summary report...
+2026-06-09 23:11:58,956 - phase1.config - WARNING - ======================================================================
+2026-06-09 23:11:58,965 - phase1.config - WARNING - ======================================================================

@@ -1,0 +1,32 @@
+ticker,company_name,index_entry_date,asset_class,sub_sector,notes
+SPY,SPDR S&P 500 ETF,2000-01-01,ETF,market,market_factor_only
+NEE,NextEra Energy,1976-12-31,Equity,electric_utilities,Renewables/Electric
+SO,Southern Company,1957-03-04,Equity,electric_utilities,Electric/Gas
+DUK,Duke Energy,1976-12-31,Equity,electric_utilities,Electric/Gas
+CEG,Constellation Energy,2022-02-02,Equity,multi_utilities,Nuclear/Renewables
+AEP,American Electric Power,1957-03-04,Equity,electric_utilities,Electric
+SRE,Sempra,1998-06-29,Equity,multi_utilities,Gas/Electric
+D,Dominion Energy,1983-11-30,Equity,multi_utilities,Electric/Gas
+ETR,Entergy Corp,1957-03-04,Equity,electric_utilities,Electric/Nuclear
+VST,Vistra Corp,2024-05-08,Equity,independent_power,Power Generation
+EXC,Exelon Corp,1957-03-04,Equity,electric_utilities,Electric/Gas
+XEL,Xcel Energy,1957-03-04,Equity,multi_utilities,Electric/Gas
+PEG,Public Service Enterprise Group,1957-03-04,Equity,multi_utilities,Electric/Gas
+ED,Consolidated Edison,1957-03-04,Equity,multi_utilities,Electric/Gas
+PCG,PG&E Corp,1957-03-04,Equity,multi_utilities,Electric/Gas
+WEC,WEC Energy Group,2008-10-31,Equity,multi_utilities,Electric/Gas
+DTE,DTE Energy,1957-03-04,Equity,multi_utilities,Electric/Gas
+AEE,Ameren Corp,1998-01-02,Equity,multi_utilities,Electric/Gas
+NRG,NRG Energy,2010-01-29,Equity,independent_power,Power Generation
+ATO,Atmos Energy,2019-02-15,Equity,gas_utilities,Gas
+EIX,Edison International,1957-03-04,Equity,electric_utilities,Electric
+AWK,American Water Works,2016-03-04,Equity,water_utilities,Water
+CMS,CMS Energy,1999-05-03,Equity,multi_utilities,Electric/Gas
+PNW,Pinnacle West,1957-03-04,Equity,electric_utilities,Electric
+CNP,CenterPoint Energy,1985-05-31,Equity,multi_utilities,Electric/Gas
+NI,NiSource Inc.,2000-11-01,Equity,multi_utilities,Electric/Gas
+EVRG,Evergy,2018-06-05,Equity,electric_utilities,Electric
+LNT,Alliant Energy,2016-07-01,Equity,electric_utilities,Electric/Gas
+AES,AES Corporation,1998-10-02,Equity,independent_power,Power Generation
+ES,Eversource Energy,1957-03-04,Equity,multi_utilities,Electric/Gas/Water
+FE,FirstEnergy Corp,1997-11-28,Equity,electric_utilities,Electric
