@@ -22,7 +22,7 @@ class ETFDataset(Dataset):
 
     def __init__(self, data, window_size=180, forecast_horizon=5, n_max: int = None,
                  cumulative_target: bool = False, target_column: str = "Residual",
-                 abs_target: bool = False):
+                 abs_target: bool = False, extra_feature_cols: tuple = ()):
         """
         Args:
             data: DataFrame with columns [Wavelet_*_Norm, Volume_Normalized,
@@ -80,6 +80,11 @@ class ETFDataset(Dataset):
         self.volume_norm = data['Volume_Normalized'].unstack(fill_value=0).values
         self.residual_norm = data['Residual_Normalized'].unstack(fill_value=0).values  # 5th input channel
         self.hurst = data['Hurst'].unstack(fill_value=0.5).values   # default: random walk
+        # Optional extra input channels (e.g. HAR realized-vol HARv5/20/60_Norm) appended
+        # after the 6 base channels. n_input_features must = 6 + len(extra_feature_cols).
+        self.extra_feature_cols = tuple(extra_feature_cols)
+        self.extra_features = [data[c].unstack(fill_value=0).fillna(0.0).values
+                               for c in self.extra_feature_cols]
         self.mask = data['Mask'].unstack(fill_value=0).values
         self.sigma_gate = data['Sigma'].unstack(fill_value=0).values            # raw vol → gate
         # Target + its scale. The factor-model target carries genuine NaN during the
@@ -140,7 +145,11 @@ class ETFDataset(Dataset):
         resid_block  = self.residual_norm[start_idx:end_idx]
 
         # 6 channels (IMPROVEMENT_PLAN Step 2): + Wavelet_HF_Norm (cD1) for 1-2d shocks.
-        features = np.stack([trend_block, medium_block, short_block, hf_block, vol_block, resid_block], axis=-1)
+        channels = [trend_block, medium_block, short_block, hf_block, vol_block, resid_block]
+        # Optional extra channels (HAR realized-vol) sliced to the same window.
+        for arr in self.extra_features:
+            channels.append(arr[start_idx:end_idx])
+        features = np.stack(channels, axis=-1)
 
         mask       = self.mask[start_idx:end_idx]
         sigma_gate = self.sigma_gate[end_idx - 1]

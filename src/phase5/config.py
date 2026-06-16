@@ -22,19 +22,33 @@ class TrainingConfig:
     # When True, targets are the CUMULATIVE forward target (sum over t+1..t+H), and
     # the loss/rescale sigma is scaled by sqrt(H) to keep the z-score calibrated. This
     # is the correct target for a multi-day hold. False = legacy point-in-time target.
-    cumulative_target: bool = True
+    # Δσ VOL-INNOVATION EXPERIMENT (2026-06-14): target_column="VolFwd" is a
+    # pre-aggregated H-day forward realized-vol level (added by scripts/add_volfwd_target.py),
+    # so it must NOT be cumsum'd → cumulative_target=False. (Was True for the cumulative
+    # Residual target.) With VolFwd_Sigma=Residual_Sigma, the engine's target_z =
+    # VolFwd/σ = the realized/forecast vol RATIO (surprise), which the rank-IC loss ranks.
+    cumulative_target: bool = False
     # DIRECTION B (anomaly detector): the model predicts the MAGNITUDE of the pure
     # idiosyncratic deviation, so target_column = "Residual" (the node anomaly) and
     # abs_target = True. Hedged_Return mixes in directional drift and is NOT an anomaly
     # quantity — it was the Phase-B TRADEABLE target (now retired; trading exhausted).
     # The dataset reads <target_column> + "<target_column>_Sigma".
-    target_column: str = "Residual"
+    # Δσ VOL-INNOVATION EXPERIMENT (2026-06-14): was "Residual" (predict |deviation|
+    # magnitude, which OOS merely TIED the trailing-vol baseline — model became a vol
+    # proxy). Now "VolFwd" = forward realized idiosyncratic vol level; with
+    # VolFwd_Sigma=Residual_Sigma the loss ranks the vol SURPRISE (realized/forecast
+    # ratio). A leak-free GBM probe showed +0.067 OOS rank-IC beyond a strong HAR
+    # baseline (vs +0.034 for the old magnitude target), stable across 2025/2026.
+    target_column: str = "VolFwd"
     # When True, the (cumulative) target becomes |Σ deviation|. After the engine's σ
     # z-score this is |m_z| (standardized surprise), so the head learns deviation
     # MAGNITUDE not direction, and the σ-rescaled output = predicted forward |deviation|
     # — the anomaly score that phase6.anomaly_eval pits against the σ vol baseline.
     # Set False to train the legacy signed-direction objective.
-    abs_target: bool = True
+    # Δσ VOL-INNOVATION EXPERIMENT (2026-06-14): False. VolFwd is already a (non-negative)
+    # vol level, not a signed deviation, so the |·| transform is meaningless here.
+    # Was True for the Direction-B |Residual| magnitude target.
+    abs_target: bool = False
     # n_assets is inferred from data at training time (None = auto-detect).
     # Set explicitly only when you need to enforce a specific count.
     n_assets: int = None

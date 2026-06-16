@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Backups
+*.bak
+
+# Model checkpoints (large binaries)
+checkpoints/*.pt
+checkpoints/runs/
+*.log
+
+# Homework / unrelated docs
+HW3 - *.docx
+
+# Scratch
+notebooks/r.txt

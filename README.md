@@ -1,45 +1,39 @@
-# Generative ETF Forecaster: Regime-Aware MoE Transformer
+# ETF Idiosyncratic Anomaly Detector
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0+-red.svg)](https://pytorch.org/get-started/locally/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A high-performance, modular **spread-residual statistical-arbitrage** engine over a universe of 97 ETFs. Rather than forecasting raw returns, the model predicts the **T+1 / T+5 factor residual** of each asset — the part of its move *not* explained by the market and the dominant cross-asset risk factors — and trades the reversion/continuation of >2σ residual dislocations. This makes the book **market-neutral by construction** (|Beta| ≈ 0). The system leverages a **Regime-Aware Mixture-of-Experts (MoE) Transformer**, optimized for the low signal-to-noise environment of financial markets.
+A **panel anomaly-detection system** over a universe of 97 ETFs. The model predicts the **magnitude of idiosyncratic deviation** (`|Residual|`) of each asset — the part of its move *not* explained by the market and dominant cross-asset factors — and is scored as a spatio-temporal anomaly detector, not by P&L.
 
-> **Note:** the prediction target is the **factor residual** from **SPY + RMT-cleaned PCA eigenportfolios** of the whole universe (Avellaneda–Lee residual reversion): SPY removes the market, then the top eigenportfolios — selected by the Marchenko–Pastur bound — remove the dominant cross-asset modes (signed, non-equal weights that capture sector rotation *and* anti-correlation). Selectable via `factor_method` (`eigen` default; `asset_class` / `market` for ablation). See [`PLAN.md`](PLAN.md) for the full refactor. The Spatio-Temporal + MoE backbone below is unchanged; only the predicted quantity and the shock definition moved into residual space.
+The underlying prediction target is the **Avellaneda–Lee residual**: SPY removes the market factor; the top RMT-cleaned PCA eigenportfolios (selected by the Marchenko–Pastur bound) remove dominant cross-asset modes. What remains is the asset's idiosyncratic signal.
 
----
-
-## 🏗️ Architectural Philosophy: Identity vs. Context
-
-Most financial models suffer from "feature entanglement," where the model fails to distinguish between *who* an asset is (its fundamental DNA) and *what* it is doing (its current market behavior). Our architecture explicitly decouples these two dimensions:
-
-1.  **Identity (Static DNA)**: A 16-dimensional learnable embedding space for each asset. This allows the model to cluster assets by sector, risk profile, and correlation peers (e.g., Tech ↔ Tech, Energy ↔ Energy) without explicit labels.
-2.  **Context (Dynamic State)**: A dynamic representation generated from a 180-day rolling window of normalized returns and volatility, capturing the current market regime.
+**Success criterion:** ROC-AUC lift over the naive trailing-volatility baseline (`lift > 0`).
 
 ---
 
-## 🚀 Key Innovations
+## Research Timeline
 
-### 1. Dual-Axis Transformer Backbone
-Instead of a standard temporal transformer, we employ a **Spatial-Temporal Attention** mechanism:
--   **Spatial Attention**: Computes cross-asset correlations within each timeframe, allowing the model to "reason" about sector rotations and systemic market moves.
--   **Temporal ALiBi Attention**: Uses **Attention with Linear Biases (ALiBi)** instead of traditional positional encodings. This enforces a geometric recency bias, ensuring the model prioritizes the most recent market data while maintaining $O(1)$ generalization to variable window sizes.
+| Phase | Direction | Outcome |
+|:------|:----------|:--------|
+| A1–A6 | Residual-reversion rank-IC → portfolio P&L | OOS Sharpe ~0.22 |
+| A7b | λ-sweep: static `residual + λ·drift` combinations | No tradeable combination found ("valley of death") |
+| **B (current)** | **Predict `\|Residual\|`; score as anomaly detector** | **Retrain in progress; baseline ROC-AUC gap being closed** |
 
-### 2. Regime-Aware MoE Engine
-The prediction head isn't a single MLP, but a **Mixture-of-Experts (MoE)** system:
--   **Volatility-Conditioned Gating**: A specialized "Gate" network receives both the market context and the local volatility ($\sigma$). It routes the data to the top-2 experts most suited for the current regime (e.g., a "Trending Expert" for low-volatility or a "Reversal Expert" for high-volatility).
--   **Expert Blindness**: Experts are intentionally "blind" to raw volatility ($\sigma$) and only see the normalized context. This forces experts to learn structural patterns, while the Gate handles the scaling and regime selection.
-
-### 3. Momentum Mining Loss
-We utilize a multi-component loss function designed to maximize "Alpha" rather than just minimizing MSE:
--   **Hard Example Mining**: Weights the top 10% most difficult predictions higher.
--   **Winner/Loser Asymmetry**: High-priority weighting for assets experiencing extreme momentum, ensuring the model captures major breakout opportunities and avoids catastrophic drops.
--   **Expert Orthogonality**: A penalty term that forces experts to specialize in different market conditions, preventing mode collapse.
+The trading thesis is exhausted at this horizon/universe. The model is now a pure anomaly ranker.
 
 ---
 
-## 📊 Technical Specifications
+## Architecture
+
+### Identity vs. Context Decoupling
+
+The model explicitly separates *who* an asset is from *what* it is currently doing:
+
+- **Identity (Static DNA):** A 16-dimensional learnable embedding per asset. Lets the model cluster by sector, risk profile, and correlation peers without explicit labels.
+- **Context (Dynamic State):** A dynamic representation from a 180-day rolling window of normalized returns and volatility, capturing the current market regime.
+
+### Dual-Axis Transformer Backbone
 
 ```mermaid
 graph TD
@@ -48,13 +42,13 @@ graph TD
         R --Rolling Std--> S[Sigma / Volatility]
     end
 
-    subgraph Backbone_Phase_3
+    subgraph Backbone
         AE[Asset DNA Encoder] --> SA[Spatial Attention]
         SA --> TA[Temporal ALiBi Attention]
         TA --Query Tokens--> CA[Context Aggregator]
     end
 
-    subgraph MoE_Engine_Phase_4
+    subgraph MoE_Head
         CA --Context Vector--> G[MoE Gate]
         S --Conditioning--> G
         G --Top-2 Routing--> E[Expert Ensemble]
@@ -62,33 +56,82 @@ graph TD
         S --Scale Factor--> RS
     end
 
-    RS --> P[5-Day Forecast]
+    RS --> P[5-Day Residual Magnitude Forecast]
 ```
 
-| Component | Specification | Innovation |
-| :--- | :--- | :--- |
-| **Model Size** | ~59K Parameters | High efficiency, low risk of overfitting |
-| **Input Window** | 180 Trading Days | Multi-scale temporal awareness |
-| **Asset Universe** | 97 ETFs | Scalable cross-asset reasoning |
-| **Prediction Horizon**| T+1 to T+5 | Multi-step forecasting anchors |
-| **Gating Logic** | Top-2 Soft Gating | Smooth transitions between regimes |
+- **Spatial Attention:** Computes cross-asset correlations within each timeframe to reason about sector rotations and systemic moves.
+- **Temporal ALiBi Attention:** Uses Attention with Linear Biases instead of positional encodings — enforces geometric recency bias, generalizes to variable window sizes.
+- **MoE Gate:** Volatility-conditioned; routes to the top-2 experts most suited to the current regime. Experts are blind to raw `σ` and learn structural patterns; the gate handles scaling.
+
+### Loss Function (Anomaly Config)
+
+| Term | Weight | Role |
+|:-----|:-------|:-----|
+| `L_rank_ic` | 1.5 | Primary ranking objective |
+| `L_hard` | 0.8 | Hard-example mining — top-magnitude anomalies only |
+| `L_ccc` | 0.3 | Concordance correlation coefficient |
+| `L_dist` | 0.1 | Distribution alignment |
+
+With `abs_target=True`, `L_hard` mines only the top-magnitude events — no budget wasted on quiet assets.
 
 ---
 
-## 🛠️ Performance & Optimization
--   **Recursive Incremental Pipeline**: Automatically updates the 10-year training corpus via Yahoo Finance API, ensuring the model never trains on "stale" regimes.
--   **Memory-Efficient I/O**: Utilizes **Parquet** serialization with Snappy compression for 10x faster feature loading compared to CSV.
--   **Z-Score Normalization**: Implements `NaN`-aware rolling normalization to handle asset delistings or data gaps gracefully.
+## Technical Specifications
+
+| Component | Value |
+|:----------|:------|
+| Model size | ~59K parameters |
+| Input window | 180 trading days |
+| Asset universe | 97 ETFs (5 sectors) |
+| Forecast horizon | T+5 |
+| Embargo | 5 days |
+| Training | 5-fold walk-forward CV |
 
 ---
 
-## 🔮 Future Roadmap: Project Chimera
-We are currently developing a **Universal Asset Encoder**, transitioning the model from a **Transductive** (fixed-universe) to an **Inductive** (open-universe) architecture:
--   **Zero-Shot Inference**: Capability to predict returns for any ticker (Crypto, International, Private Assets) without retraining.
--   **Inducing Point Attention**: Scaling spatial reasoning to 10,000+ assets using learned market tokens ($O(N \cdot K)$ complexity).
--   **Multi-Modal DNA**: Integrating AUM, Expense Ratios, and Sector Metadata into the identity generation process.
+## Project Structure
+
+```
+src/
+  phase3/       # Spatial + ALiBi temporal attention backbone
+  phase4/       # MoE head (gating, experts, rescaling)
+  phase5/       # Training engine, dataset, walk-forward CV
+  phase6/       # Anomaly evaluation, inference, causal guard
+    anomaly_eval.py    # Main evaluation entry point
+    anomaly_metrics.py # ROC-AUC, PR-AUC, Precision@K, Regime-IC
+    baseline.py        # Trailing-vol baseline for comparison
+    causal_guard.py    # Leak detection
+data/output/    # Sector parquets (pre-built, do not regenerate)
+checkpoints/    # Trained model weights
+```
 
 ---
 
-> [!IMPORTANT]
-> This project is designed for institutional-grade architectural complexity while maintaining a lightweight parameter count (59K), proving that "Smart" design beats "Large" scale in noisy financial domains.
+## Running Evaluation
+
+After GPU retrain completes (5-fold anomaly config):
+
+```bash
+# Score a sector parquet against the frozen checkpoint
+python -m src.phase6.anomaly_eval --data data/output/Processed_Features_<sector>.parquet --infer
+
+# Score using precomputed predictions
+python -m src.phase6.anomaly_eval
+
+# Override truth column
+python -m src.phase6.anomaly_eval --truth-column Residual
+```
+
+Metrics reported: Precision@K (top/bottom hit rate), Regime-conditioned Rank-IC, Tail ROC-AUC, PR-AUC. No P&L, no Sharpe — those live in `phase6/main_backtest.py` for historical reproducibility only.
+
+---
+
+## Data
+
+All 5 sector parquets are **pre-built** and carry causal `Residual`/`Residual_Sigma` + `Wavelet_HF_Norm` (16 feature columns). The anomaly `abs()` transform is applied in-dataset (`dataset.py` `abs_target` flag), never baked into the parquet.
+
+**Do not regenerate parquets** — the causal construction is finalized.
+
+---
+
+> **Note:** This project is the result of an honest search for a tradeable edge in a noisy equity universe. The architecture is production-grade (59K params, walk-forward CV, causal guards), but the trading signal was not statistically robust enough to deploy. The anomaly-detection reframe tests whether the model has any residual predictive value in the absence of a P&L objective.
